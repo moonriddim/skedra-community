@@ -30,6 +30,8 @@ test("sequence builder creates immediately and uses one form to reply, edit and 
 	const { flushSync } = await import("react-dom");
 	const { SequenceDiagramPanel } = await import("./sequence-diagram-panel");
 	const { I18nProvider, loadI18nMessages } = await import("@/lib/i18n");
+	const { useLocaleStore } = await import("@/stores/locale");
+	useLocaleStore.getState().setLocale("de");
 	await loadI18nMessages("de");
 	const host = document.createElement("div");
 	document.body.append(host);

@@ -405,7 +405,7 @@ export function HomePage() {
 		} catch (error) {
 			console.error("E2EE identity unlock failed", error);
 			setE2eeUnlockError(
-				"Die E2EE-Identity konnte nicht entsperrt werden. Pruefe dein Konto-Passwort oder deinen E2EE-Sicherheitscode.",
+				t("boardCreation.unlockFailed"),
 			);
 		} finally {
 			setE2eeUnlockLoading(false);
@@ -512,10 +512,10 @@ export function HomePage() {
 
 	const folderOptions = useMemo(
 		() => [
-			{ id: null, name: "Ohne Sammlung" },
+			{ id: null, name: t("project.canvasLibrary.unfiled") },
 			...folders.map((folder) => ({ id: folder.id, name: folder.name })),
 		],
-		[folders],
+		[folders, t],
 	);
 
 	return (
@@ -526,7 +526,7 @@ export function HomePage() {
 					<BrandLogo markClassName="h-12 w-12" wordmarkClassName="text-2xl" />
 					<div className="space-y-1">
 						<span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold tracking-wider text-primary uppercase">
-							Workspace
+							{t("common.workspace")}
 						</span>
 						<h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent max-sm:text-2xl">
 							{t("project.canvasLibrary.title")}
@@ -546,14 +546,14 @@ export function HomePage() {
 					>
 						<Link to="/settings">
 							<Settings className="mr-2 h-4.5 w-4.5 text-muted-foreground" />
-							{t("settingsCenter.title") ?? "Einstellungen"}
+							{t("settingsCenter.title")}
 						</Link>
 					</Button>
 					<div className="h-6 w-px bg-border/80 hidden sm:block" />
 					<div className="flex items-center gap-3">
 						<div className="hidden flex-col text-right md:flex">
 							<span className="text-xs text-muted-foreground">
-								Eingeloggt als
+								{t("project.canvasLibrary.signedInAs")}
 							</span>
 							<span className="text-sm font-semibold">
 								{session?.user?.name}
@@ -581,10 +581,10 @@ export function HomePage() {
 							<div className="flex items-center justify-between max-sm:flex-col max-sm:items-start max-sm:gap-1">
 								<h2 className="text-base font-bold tracking-tight text-foreground flex items-center gap-2">
 									<Sparkles className="h-4.5 w-4.5 text-primary" />
-									Schnellstart mit Vorlagen
+									{t("project.canvasLibrary.quickStartTitle")}
 								</h2>
 								<span className="text-xs text-muted-foreground">
-									Wähle ein Modell oder starte leer
+									{t("project.canvasLibrary.quickStartHint")}
 								</span>
 							</div>
 
@@ -632,10 +632,10 @@ export function HomePage() {
 										<Plus className="h-5 w-5" />
 									</div>
 									<h3 className="font-semibold text-sm text-foreground">
-										Leeres Canvas
+										{t("project.canvasLibrary.blankCanvas")}
 									</h3>
 									<p className="mt-1 text-xs text-muted-foreground leading-snug">
-										Mit einer leeren, unendlichen Zeichenfläche starten.
+										{t("project.canvasLibrary.blankCanvasHint")}
 									</p>
 								</button>
 							</div>
@@ -647,13 +647,13 @@ export function HomePage() {
 										htmlFor="new-board-name"
 										className="mb-1 block text-xs font-medium text-muted-foreground"
 									>
-										Individueller Board-Name (optional)
+										{t("project.canvasLibrary.customBoardName")}
 									</label>
 									<Input
 										id="new-board-name"
 										value={newName}
 										onChange={(e) => setNewName(e.target.value)}
-										placeholder="z.B. Marketing-Planung, Sprint 30..."
+										placeholder={t("project.canvasLibrary.boardNamePlaceholder")}
 										className="h-10 rounded-xl"
 										onKeyDown={(e) => e.key === "Enter" && handleCreate()}
 									/>
@@ -670,7 +670,7 @@ export function HomePage() {
 									) : (
 										<Plus className="mr-2 h-4 w-4" />
 									)}
-									Erstellen
+									{t("common.create")}
 								</Button>
 							</div>
 						</section>
@@ -689,7 +689,7 @@ export function HomePage() {
 												: "bg-background text-muted-foreground hover:text-foreground"
 										}`}
 									>
-										Alle Sammlungen
+										{t("project.canvasLibrary.allCollections")}
 									</button>
 									<button
 										type="button"
@@ -700,7 +700,7 @@ export function HomePage() {
 												: "bg-background text-muted-foreground hover:text-foreground"
 										}`}
 									>
-										Ohne Sammlung
+										{t("project.canvasLibrary.unfiled")}
 									</button>
 									{folders.map((folder) => (
 										<button
@@ -724,7 +724,7 @@ export function HomePage() {
 										onKeyDown={(event) =>
 											event.key === "Enter" && handleCreateFolder()
 										}
-										placeholder="Neue Sammlung"
+										placeholder={t("project.canvasLibrary.collectionPlaceholder")}
 										className="h-9 rounded-xl text-xs"
 									/>
 									<Button
@@ -798,8 +798,7 @@ export function HomePage() {
 									value={searchQuery}
 									onChange={(e) => setSearchQuery(e.target.value)}
 									placeholder={
-										t("project.canvasLibrary.searchPlaceholder") ||
-										"Boards durchsuchen..."
+										t("project.canvasLibrary.searchPlaceholder")
 									}
 									className="pl-9 pr-8 h-10 rounded-xl"
 								/>
@@ -828,7 +827,7 @@ export function HomePage() {
 													: "text-muted-foreground hover:text-foreground"
 											}`}
 										>
-											{t("project.canvasLibrary.all") || "Alle"}
+											{t("project.canvasLibrary.all")}
 										</button>
 										<button
 											type="button"
@@ -839,7 +838,7 @@ export function HomePage() {
 													: "text-muted-foreground hover:text-foreground"
 											}`}
 										>
-											{t("project.canvasLibrary.mine") || "Meine"}
+											{t("project.canvasLibrary.mine")}
 										</button>
 										<button
 											type="button"
@@ -850,7 +849,7 @@ export function HomePage() {
 													: "text-muted-foreground hover:text-foreground"
 											}`}
 										>
-											{t("project.canvasLibrary.shared") || "Geteilt"}
+											{t("project.canvasLibrary.shared")}
 										</button>
 									</div>
 								)}
@@ -866,9 +865,9 @@ export function HomePage() {
 											>
 												<ArrowUpDown className="h-4 w-4 text-muted-foreground" />
 												<span>
-													{sortBy === "updatedAt" && "Zuletzt aktualisiert"}
-													{sortBy === "createdAt" && "Erstellungsdatum"}
-													{sortBy === "name" && "Name (A-Z)"}
+													{sortBy === "updatedAt" && t("project.canvasLibrary.sortUpdated")}
+													{sortBy === "createdAt" && t("project.canvasLibrary.sortCreated")}
+													{sortBy === "name" && t("project.canvasLibrary.sortName")}
 												</span>
 												<ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
 											</Button>
@@ -878,14 +877,14 @@ export function HomePage() {
 											className="w-48 rounded-xl p-1"
 										>
 											<DropdownMenuLabel className="text-xs text-muted-foreground px-2 py-1.5 font-normal">
-												Sortieren nach
+												{t("project.canvasLibrary.sortBy")}
 											</DropdownMenuLabel>
 											<DropdownMenuItem
 												onClick={() => setSortBy("updatedAt")}
 												className="rounded-lg gap-2 text-xs"
 											>
 												<Clock className="h-3.5 w-3.5 text-muted-foreground" />
-												Zuletzt aktualisiert
+												{t("project.canvasLibrary.sortUpdated")}
 												{sortBy === "updatedAt" && (
 													<Check className="ml-auto h-3.5 w-3.5 text-primary" />
 												)}
@@ -895,7 +894,7 @@ export function HomePage() {
 												className="rounded-lg gap-2 text-xs"
 											>
 												<Calendar className="h-3.5 w-3.5 text-muted-foreground" />
-												Erstellungsdatum
+												{t("project.canvasLibrary.sortCreated")}
 												{sortBy === "createdAt" && (
 													<Check className="ml-auto h-3.5 w-3.5 text-primary" />
 												)}
@@ -905,7 +904,7 @@ export function HomePage() {
 												className="rounded-lg gap-2 text-xs"
 											>
 												<ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
-												Name (A-Z)
+												{t("project.canvasLibrary.sortName")}
 												{sortBy === "name" && (
 													<Check className="ml-auto h-3.5 w-3.5 text-primary" />
 												)}
@@ -924,7 +923,7 @@ export function HomePage() {
 												? "bg-accent text-foreground shadow-xs"
 												: "text-muted-foreground hover:text-foreground"
 										}`}
-										title="Rasteransicht"
+										title={t("project.canvasLibrary.gridView")}
 									>
 										<Grid className="h-4 w-4" />
 									</button>
@@ -936,7 +935,7 @@ export function HomePage() {
 												? "bg-accent text-foreground shadow-xs"
 												: "text-muted-foreground hover:text-foreground"
 										}`}
-										title="Listenansicht"
+										title={t("project.canvasLibrary.listView")}
 									>
 										<List className="h-4 w-4" />
 									</button>
@@ -958,7 +957,7 @@ export function HomePage() {
 							<div className="flex flex-col items-center justify-center py-24 gap-3">
 								<Loader2 className="h-8 w-8 animate-spin text-primary" />
 								<p className="text-sm text-muted-foreground">
-									Lade deine Boards...
+									{t("project.canvasLibrary.loadingBoards")}
 								</p>
 							</div>
 						) : processedBoards && processedBoards.length > 0 ? (
@@ -1030,12 +1029,12 @@ export function HomePage() {
 										</div>
 										<p className="text-lg font-bold text-foreground">
 											{searchQuery
-												? "Keine Übereinstimmung"
+												? t("project.canvasLibrary.noSearchMatch")
 												: t("project.canvasLibrary.emptyTitle")}
 										</p>
 										<p className="mt-2 max-w-sm text-sm text-muted-foreground">
 											{searchQuery
-												? "Keine Boards entsprechen deiner Suche. Versuche es mit einem anderen Begriff oder setze die Filter zurück."
+												? t("project.canvasLibrary.noSearchMatchHint")
 												: t("project.canvasLibrary.emptyDescription")}
 										</p>
 										{searchQuery && (
@@ -1045,7 +1044,7 @@ export function HomePage() {
 												onClick={() => setSearchQuery("")}
 												className="mt-4 rounded-xl"
 											>
-												Suche leeren
+												{t("project.canvasLibrary.clearSearch")}
 											</Button>
 										)}
 									</>
@@ -1056,12 +1055,12 @@ export function HomePage() {
 										</div>
 										<p className="text-lg font-bold text-foreground">
 											{searchQuery
-												? "Nichts im Papierkorb gefunden"
+												? t("project.canvasLibrary.noTrashMatch")
 												: t("project.canvasLibrary.archiveEmptyTitle")}
 										</p>
 										<p className="mt-2 max-w-sm text-sm text-muted-foreground">
 											{searchQuery
-												? "Es gibt keine gelöschten Boards, die deiner Suche entsprechen."
+												? t("project.canvasLibrary.noTrashMatchHint")
 												: t("project.canvasLibrary.archiveEmptyDescription")}
 										</p>
 									</>
@@ -1204,11 +1203,9 @@ export function HomePage() {
 			>
 				<DialogContent className="max-w-md rounded-2xl">
 					<DialogHeader>
-						<DialogTitle>E2EE-Identity entsperren</DialogTitle>
+						<DialogTitle>{t("boardCreation.unlockIdentityTitle")}</DialogTitle>
 						<DialogDescription>
-							Entsperre deine User-Identity mit deinem Konto-Passwort oder
-							E2EE-Sicherheitscode, damit Skedra den Board-Schluessel als
-							Recovery-Umschlag fuer dich speichern kann.
+							{t("boardCreation.unlockIdentityHint")}
 						</DialogDescription>
 					</DialogHeader>
 					<form className="space-y-4" onSubmit={handleUnlockIdentityAndCreate}>
@@ -1216,7 +1213,7 @@ export function HomePage() {
 							type="password"
 							value={e2eeUnlockPassword}
 							onChange={(event) => setE2eeUnlockPassword(event.target.value)}
-							placeholder="Passwort oder E2EE-Sicherheitscode"
+							placeholder={t("boardCreation.unlockPassword")}
 							autoFocus
 							required
 						/>
@@ -1226,7 +1223,7 @@ export function HomePage() {
 						<DialogFooter className="gap-2">
 							<DialogClose asChild>
 								<Button variant="outline" type="button">
-									Abbrechen
+									{t("common.cancel")}
 								</Button>
 							</DialogClose>
 							<Button
@@ -1236,7 +1233,7 @@ export function HomePage() {
 								{e2eeUnlockLoading ? (
 									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
 								) : null}
-								Entsperren
+								{t("boardCreation.unlockAction")}
 							</Button>
 						</DialogFooter>
 					</form>
@@ -1250,10 +1247,9 @@ export function HomePage() {
 			>
 				<DialogContent className="max-w-md rounded-2xl">
 					<DialogHeader>
-						<DialogTitle>Board umbenennen</DialogTitle>
+						<DialogTitle>{t("project.canvasLibrary.renameBoardTitle")}</DialogTitle>
 						<DialogDescription>
-							Gib einen neuen Namen für dein Whiteboard ein. Diese Änderung wird
-							sofort für alle Mitarbeiter aktiv.
+							{t("project.canvasLibrary.renameBoardHint")}
 						</DialogDescription>
 					</DialogHeader>
 					<div className="space-y-3 py-3">
@@ -1261,13 +1257,13 @@ export function HomePage() {
 							htmlFor="rename-input"
 							className="text-xs font-semibold text-muted-foreground"
 						>
-							Name des Boards
+							{t("project.canvasLibrary.boardName")}
 						</label>
 						<Input
 							id="rename-input"
 							value={renameBoardName}
 							onChange={(e) => setRenameBoardName(e.target.value)}
-							placeholder="z.B. Marketing Brainstorming"
+							placeholder={t("project.canvasLibrary.renamePlaceholder")}
 							className="h-10 rounded-xl"
 							onKeyDown={(e) => e.key === "Enter" && handleRenameSubmit()}
 						/>
@@ -1275,7 +1271,7 @@ export function HomePage() {
 					<DialogFooter className="gap-2">
 						<DialogClose asChild>
 							<Button variant="outline" size="sm" className="rounded-xl h-10">
-								Abbrechen
+								{t("common.cancel")}
 							</Button>
 						</DialogClose>
 						<Button
@@ -1287,7 +1283,7 @@ export function HomePage() {
 							{updateBoard.isPending && (
 								<Loader2 className="mr-2 h-4 w-4 animate-spin" />
 							)}
-							Speichern
+							{t("common.save")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>
@@ -1302,19 +1298,16 @@ export function HomePage() {
 					<DialogHeader>
 						<DialogTitle className="text-destructive flex items-center gap-2">
 							<Trash2 className="h-5 w-5" />
-							Board unwiderruflich löschen?
+							{t("project.canvasLibrary.deleteBoardTitle")}
 						</DialogTitle>
 						<DialogDescription>
-							Bist du sicher, dass du das Board{" "}
-							<strong className="text-foreground">"{deleteBoardName}"</strong>{" "}
-							endgültig löschen möchtest? Diese Aktion kann nicht rückgängig
-							gemacht werden. Alle Daten und Verläufe gehen verloren.
+							{t("project.canvasLibrary.deleteBoardHint", { name: deleteBoardName })}
 						</DialogDescription>
 					</DialogHeader>
 					<DialogFooter className="gap-2 mt-4">
 						<DialogClose asChild>
 							<Button variant="outline" size="sm" className="rounded-xl h-10">
-								Abbrechen
+								{t("common.cancel")}
 							</Button>
 						</DialogClose>
 						<Button
@@ -1327,7 +1320,7 @@ export function HomePage() {
 							{permanentDeleteBoard.isPending && (
 								<Loader2 className="mr-2 h-4 w-4 animate-spin" />
 							)}
-							Endgültig löschen
+							{t("project.canvasLibrary.deletePermanentAction")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>

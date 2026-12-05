@@ -489,12 +489,12 @@ export function TeamRolesSettings({ sessionUser }: TeamRolesSettingsProps) {
 							<div className="min-w-0">
 								<p className="truncate text-sm font-semibold text-foreground">
 									{owner.name}
-									{ownerIsCurrentUser ? " (Du)" : ""}
+									{ownerIsCurrentUser ? t("workspaceSettings.currentUserSuffix") : ""}
 								</p>
 								<p className="text-xs text-muted-foreground">{owner.email}</p>
 							</div>
 						</div>
-						<RoleBadge name="Besitzer" color="#14b8a6" />
+						<RoleBadge name={t("workspaceSettings.roles.owner")} color="#14b8a6" />
 					</div>
 
 					{members.length > 0 ? (
@@ -518,7 +518,7 @@ export function TeamRolesSettings({ sessionUser }: TeamRolesSettingsProps) {
 									<div className="min-w-0">
 										<p className="truncate text-sm font-semibold text-foreground">
 											{member.user.name}
-											{member.user.id === sessionUser.id ? " (Du)" : ""}
+											{member.user.id === sessionUser.id ? t("workspaceSettings.currentUserSuffix") : ""}
 										</p>
 										<p className="truncate text-xs text-muted-foreground">
 											{member.user.email}

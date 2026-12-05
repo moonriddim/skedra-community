@@ -96,9 +96,9 @@ test("sequence diagram panel validates source through canvas-core", () => {
 	);
 
 	assert.match(validMarkup, /canvas-editor__sequence-panel/u);
-	assert.match(validMarkup, /Diagramm ist bereit/u);
+	assert.match(validMarkup, /Diagram is ready/u);
 	assert.match(validMarkup, /2 · 1/u);
-	assert.match(invalidMarkup, /Korrigiere vor dem Einfügen die Syntax/u);
+	assert.match(invalidMarkup, /Fix the syntax before inserting/u);
 	assert.match(invalidMarkup, /disabled=""/u);
 });
 
@@ -131,9 +131,9 @@ test("sequence diagram panel starts with participants and keeps description opti
 		}),
 	);
 
-	assert.match(markup, /Ablauf erstellen/u);
-	assert.match(markup, /Name des Beteiligten/u);
-	assert.match(markup, /Optional: mit einer Beschreibung starten/u);
+	assert.match(markup, /Create a flow/u);
+	assert.match(markup, /Participant name/u);
+	assert.match(markup, /Optional: start with a description/u);
 	assert.doesNotMatch(markup, /<textarea/u);
 	assert.doesNotMatch(markup, /sequence-quick-builder/u);
 });

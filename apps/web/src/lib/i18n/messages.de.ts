@@ -75,6 +75,13 @@ export const deMessages = {
 		loading: "Wird geladen...",
 	},
 	boardCreation: {
+		unlockIdentityTitle: "E2EE-Identity entsperren",
+		unlockPassword: "Passwort oder E2EE-Sicherheitscode",
+		unlockAction: "Entsperren",
+		unlockIdentityHint:
+			"Entsperre deine User-Identity mit deinem Konto-Passwort oder E2EE-Sicherheitscode, damit Skedra den Board-Schluessel als Recovery-Umschlag fuer dich speichern kann.",
+		unlockFailed:
+			"Die E2EE-Identity konnte nicht entsperrt werden. Pruefe dein Konto-Passwort oder deinen E2EE-Sicherheitscode.",
 		title: "Wie soll dein Board verschlüsselt werden?",
 		description:
 			"Beide Varianten speichern dein Board auf deiner Skedra-Instanz und synchronisieren Änderungen in Echtzeit. Wähle bewusst den passenden Schutz.",
@@ -441,7 +448,15 @@ export const deMessages = {
 		},
 	},
 	settings: {
+		accountActive: "Konto Aktiv",
+		accountInfo: "Kontoinformationen",
+		displayName: "Anzeigename",
+		emailAddress: "E-Mail Adresse",
 		apiKeys: {
+			scopeBoardsRead: "Boards lesen",
+			scopeBoardsWrite: "Boards bearbeiten",
+			scopeMembersWrite: "Mitglieder einladen",
+			scopeBoardsDelete: "Endgültig löschen",
 			nav: "API Keys",
 			title: "API Keys & MCP",
 			description:
@@ -548,6 +563,11 @@ export const deMessages = {
 		nameRequired: "Bitte gib einen Namen für deinen Arbeitsbereich ein",
 	},
 	workspaceSettings: {
+		teamTabTitle: "Team-Mitglieder & Workspace",
+		workspaceName: "Arbeitsbereich Name",
+		workspaceNameHint: "Gib deinem Workspace einen individuellen Namen.",
+		workspaceNamePlaceholder: "z. B. Mein Team, Agentur XY",
+		currentUserSuffix: " (Du)",
 		title: "Workspace-Einstellungen",
 		description:
 			"Verwalte Mitglieder, Richtlinien und Whiteboard-Standards für deinen Workspace.",
@@ -1106,6 +1126,44 @@ export const deMessages = {
 			overview: "Übersicht",
 		},
 		canvasLibrary: {
+			signedInAs: "Eingeloggt als",
+			quickStartTitle: "Schnellstart mit Vorlagen",
+			quickStartHint: "Wähle ein Modell oder starte leer",
+			blankCanvas: "Leeres Canvas",
+			blankCanvasHint: "Mit einer leeren, unendlichen Zeichenfläche starten.",
+			customBoardName: "Individueller Board-Name (optional)",
+			allCollections: "Alle Sammlungen",
+			sortBy: "Sortieren nach",
+			loadingBoards: "Lade deine Boards...",
+			clearSearch: "Suche leeren",
+			boardName: "Name des Boards",
+			deleteBoardTitle: "Board unwiderruflich löschen?",
+			boardNamePlaceholder: "z.B. Marketing-Planung, Sprint 30...",
+			collectionPlaceholder: "Neue Sammlung",
+			gridView: "Rasteransicht",
+			listView: "Listenansicht",
+			renamePlaceholder: "z.B. Marketing Brainstorming",
+			noSearchMatch: "Keine Übereinstimmung",
+			noSearchMatchHint:
+				"Keine Boards entsprechen deiner Suche. Versuche es mit einem anderen Begriff oder setze die Filter zurück.",
+			noTrashMatch: "Nichts im Papierkorb gefunden",
+			noTrashMatchHint: "Es gibt keine gelöschten Boards, die deiner Suche entsprechen.",
+			unfiled: "Ohne Sammlung",
+			sortUpdated: "Zuletzt aktualisiert",
+			sortCreated: "Erstellungsdatum",
+			sortName: "Name (A-Z)",
+			renameBoardTitle: "Board umbenennen",
+			renameBoardHint:
+				"Gib einen neuen Namen für dein Whiteboard ein. Diese Änderung wird sofort für alle Mitarbeiter aktiv.",
+			deleteBoardHint:
+				"Bist du sicher, dass du das Board „{name}“ endgültig löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden. Alle Daten und Verläufe gehen verloren.",
+			actionsTitle: "Aktionen für dieses Board",
+			renameAction: "Umbenennen",
+			moveToCollection: "In Sammlung verschieben",
+			archiveToTrash: "Archivieren (Papierkorb)",
+			ownerArchiveOnly: "Nur Eigentümer können archivieren",
+			noPermission: "Keine Berechtigung",
+			liveSharing: "Live-Freigabe",
 			title: "Meine Boards",
 			description:
 				"Erstelle, verwalte und öffne deine Whiteboards an einem Ort.",
@@ -1701,6 +1759,17 @@ export const deMessages = {
 		},
 	},
 	whiteboardPage: {
+		unlockBoardTitle: "E2EE-Board entsperren",
+		unlockBoardHint:
+			"Dieses Board ist browserseitig verschlüsselt. Füge den Schlüssel ein oder öffne einen Link mit Schlüssel-Fragment.",
+		boardKeyPlaceholder: "E2EE-Schlüssel",
+		recoverBoardHint:
+			"Oder entsperre deine User-Identity mit deinem Konto-Passwort oder E2EE-Sicherheitscode, um den gespeicherten Board-Key-Umschlag zu oeffnen.",
+		saveRecoveryTitle: "E2EE-Recovery fuer dieses Board speichern",
+		saveRecoveryHint:
+			"Entsperre deine User-Identity mit deinem Konto-Passwort oder E2EE-Sicherheitscode, damit Skedra den Board-Schluessel als Recovery-Umschlag fuer dich speichern oder aktualisieren kann.",
+		identityRecoveryFailed:
+			"Die E2EE-Identity konnte nicht entsperrt oder gespeichert werden. Pruefe dein Konto-Passwort oder deinen E2EE-Sicherheitscode.",
 		notFound: "Whiteboard nicht gefunden",
 		backToLibrary: "Zur Bibliothek",
 		connecting: "Verbinde mit Whiteboard...",
@@ -1759,6 +1828,13 @@ export const deMessages = {
 			menuRolesInSettings: "In Einstellungen öffnen",
 		},
 		share: {
+			connectIntegration: "Verbinden",
+			syncNow: "Jetzt syncen",
+			notionPageIdPlaceholder: "Page- oder Block-ID",
+			tokenStored: "Token gespeichert",
+			apiKeyStored: "API-Key gespeichert",
+			integrationSyncHint:
+				"Notion schreibt/aktualisiert einen Embed-Block per Notion API. Obsidian synchronisiert eine Markdown-Datei über die Local REST API.",
 			title: "Teilen",
 			subtitle: "Mitglieder, Links und Einladungen",
 			description:

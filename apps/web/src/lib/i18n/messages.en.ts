@@ -73,6 +73,13 @@ export const enMessages = {
 		loading: "Loading...",
 	},
 	boardCreation: {
+		unlockIdentityTitle: "Unlock E2EE identity",
+		unlockPassword: "Password or E2EE security code",
+		unlockAction: "Unlock",
+		unlockIdentityHint:
+			"Unlock your user identity with your account password or E2EE security code so Skedra can store the board key in a recovery envelope for you.",
+		unlockFailed:
+			"Could not unlock the E2EE identity. Check your account password or E2EE security code.",
 		title: "How should your board be encrypted?",
 		description:
 			"Both options store your board on your Skedra instance and synchronize changes in real time. Choose the protection that fits your work.",
@@ -432,7 +439,15 @@ export const enMessages = {
 		},
 	},
 	settings: {
+		accountActive: "Account active",
+		accountInfo: "Account information",
+		displayName: "Display name",
+		emailAddress: "Email address",
 		apiKeys: {
+			scopeBoardsRead: "Read boards",
+			scopeBoardsWrite: "Edit boards",
+			scopeMembersWrite: "Invite members",
+			scopeBoardsDelete: "Delete permanently",
 			nav: "API Keys",
 			title: "API Keys & MCP",
 			description:
@@ -537,6 +552,11 @@ export const enMessages = {
 		nameRequired: "Please enter a name for your workspace",
 	},
 	workspaceSettings: {
+		teamTabTitle: "Team members & workspace",
+		workspaceName: "Workspace name",
+		workspaceNameHint: "Give your workspace a custom name.",
+		workspaceNamePlaceholder: "e.g. My team, Agency XY",
+		currentUserSuffix: " (You)",
 		title: "Workspace settings",
 		description:
 			"Manage members, policies, and default whiteboard behavior for your workspace.",
@@ -1090,6 +1110,44 @@ export const enMessages = {
 			overview: "Overview",
 		},
 		canvasLibrary: {
+			signedInAs: "Signed in as",
+			quickStartTitle: "Quick start with templates",
+			quickStartHint: "Choose a template or start from scratch",
+			blankCanvas: "Blank canvas",
+			blankCanvasHint: "Start with a blank, infinite canvas.",
+			customBoardName: "Custom board name (optional)",
+			allCollections: "All collections",
+			sortBy: "Sort by",
+			loadingBoards: "Loading your boards...",
+			clearSearch: "Clear search",
+			boardName: "Board name",
+			deleteBoardTitle: "Permanently delete board?",
+			boardNamePlaceholder: "e.g. Marketing planning, Sprint 30...",
+			collectionPlaceholder: "New collection",
+			gridView: "Grid view",
+			listView: "List view",
+			renamePlaceholder: "e.g. Marketing brainstorming",
+			noSearchMatch: "No matches",
+			noSearchMatchHint:
+				"No boards match your search. Try another term or reset the filters.",
+			noTrashMatch: "No matches in trash",
+			noTrashMatchHint: "No deleted boards match your search.",
+			unfiled: "Unfiled",
+			sortUpdated: "Last updated",
+			sortCreated: "Date created",
+			sortName: "Name (A-Z)",
+			renameBoardTitle: "Rename board",
+			renameBoardHint:
+				"Enter a new name for your whiteboard. This change takes effect immediately for all collaborators.",
+			deleteBoardHint:
+				"Are you sure you want to permanently delete the board “{name}”? This cannot be undone. All data and history will be lost.",
+			actionsTitle: "Actions for this board",
+			renameAction: "Rename",
+			moveToCollection: "Move to collection",
+			archiveToTrash: "Archive (trash)",
+			ownerArchiveOnly: "Only owners can archive",
+			noPermission: "No permission",
+			liveSharing: "Live sharing",
 			title: "My boards",
 			description: "Create, manage, and open your whiteboards in one place.",
 			emptyPreview: "Empty board",
@@ -1676,6 +1734,17 @@ export const enMessages = {
 		},
 	},
 	whiteboardPage: {
+		unlockBoardTitle: "Unlock E2EE board",
+		unlockBoardHint:
+			"This board is encrypted in the browser. Enter the key or open a link containing the key fragment.",
+		boardKeyPlaceholder: "E2EE key",
+		recoverBoardHint:
+			"Or unlock your user identity with your account password or E2EE security code to open the stored board key envelope.",
+		saveRecoveryTitle: "Save E2EE recovery for this board",
+		saveRecoveryHint:
+			"Unlock your user identity with your account password or E2EE security code so Skedra can save or update the board key recovery envelope for you.",
+		identityRecoveryFailed:
+			"Could not unlock or save the E2EE identity. Check your account password or E2EE security code.",
 		notFound: "Whiteboard not found",
 		backToLibrary: "Back to library",
 		connecting: "Connecting to whiteboard...",
@@ -1732,6 +1801,13 @@ export const enMessages = {
 			menuRolesInSettings: "Open in settings",
 		},
 		share: {
+			connectIntegration: "Connect",
+			syncNow: "Sync now",
+			notionPageIdPlaceholder: "Page or block ID",
+			tokenStored: "Token saved",
+			apiKeyStored: "API key saved",
+			integrationSyncHint:
+				"Notion creates or updates an embed block through the Notion API. Obsidian syncs a Markdown file through the Local REST API.",
 			title: "Share",
 			subtitle: "Members, links, and invites",
 			description:

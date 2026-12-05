@@ -284,7 +284,7 @@ export function CanvasEditorSequenceDiagramPanel({
 				buildSequenceDiagramSource(
 					participants,
 					[{ id: "first-step", ...input }],
-					t("sequenceDiagramPanel.defaultTitle", "Ablauf"),
+					t("sequenceDiagramPanel.defaultTitle", "Flow"),
 				),
 			);
 		}
@@ -299,7 +299,7 @@ export function CanvasEditorSequenceDiagramPanel({
 			setRecognitionNote(
 				t(
 					"sequenceDiagramPanel.recognitionEmpty",
-					"Ich konnte noch keinen klaren Schritt erkennen. Nenne am besten, wer etwas an wen sendet.",
+					"I could not recognize a clear step yet. Try saying who sends what to whom.",
 				),
 			);
 			return;
@@ -308,7 +308,7 @@ export function CanvasEditorSequenceDiagramPanel({
 			buildSequenceDiagramSource(
 				recognized.participants,
 				recognized.steps,
-				t("sequenceDiagramPanel.defaultTitle", "Ablauf"),
+				t("sequenceDiagramPanel.defaultTitle", "Flow"),
 			),
 		);
 	};
@@ -320,7 +320,7 @@ export function CanvasEditorSequenceDiagramPanel({
 				.filter(Boolean)
 				.join(" ")}
 			style={{ ...style, ...floatingPanel.panelStyle }}
-			aria-label={t("sequenceDiagramPanel.title", "Sequenzdiagramm")}
+			aria-label={t("sequenceDiagramPanel.title", "Sequence diagram")}
 		>
 			<header
 				className="canvas-editor__panel-header"
@@ -331,7 +331,7 @@ export function CanvasEditorSequenceDiagramPanel({
 						type="button"
 						className="canvas-editor__panel-icon-button"
 						onClick={() => setActiveTab("builder")}
-						aria-label={t("common.back", "Zurück")}
+						aria-label={t("common.back", "Back")}
 					>
 						<ArrowLeft />
 					</button>
@@ -341,18 +341,18 @@ export function CanvasEditorSequenceDiagramPanel({
 				<div className="canvas-editor__panel-heading">
 					<h3 className="canvas-editor__panel-title">
 						{activeTab === "mermaid"
-							? t("sequenceDiagramPanel.advanced", "Erweitert")
-							: t("sequenceDiagramPanel.builderTitle", "Ablauf erstellen")}
+							? t("sequenceDiagramPanel.advanced", "Advanced")
+							: t("sequenceDiagramPanel.builderTitle", "Create a flow")}
 					</h3>
 					<p className="canvas-editor__panel-subtitle">
 						{activeTab === "mermaid"
 							? t(
 									"sequenceDiagramPanel.advancedSubtitle",
-									"Mermaid-Code direkt einfügen",
+									"Insert Mermaid code directly",
 								)
 							: t(
 									"sequenceDiagramPanel.builderSubtitle",
-									"Beteiligte festlegen und Schritt für Schritt verbinden.",
+									"Add participants and connect them step by step.",
 								)}
 					</p>
 				</div>
@@ -363,7 +363,7 @@ export function CanvasEditorSequenceDiagramPanel({
 						onClick={() => setSource(defaultSource)}
 						aria-label={t(
 							"sequenceDiagramPanel.reset",
-							"Beispiel zurücksetzen",
+							"Reset example",
 						)}
 					>
 						<RotateCcw />
@@ -374,7 +374,7 @@ export function CanvasEditorSequenceDiagramPanel({
 						type="button"
 						className="canvas-editor__panel-icon-button"
 						onClick={onClose}
-						aria-label={t("common.close", "Schließen")}
+						aria-label={t("common.close", "Close")}
 					>
 						<X />
 					</button>
@@ -386,14 +386,14 @@ export function CanvasEditorSequenceDiagramPanel({
 						<section className="canvas-editor__sequence-participants-section">
 							<div className="canvas-editor__sequence-steps-heading">
 								<h4>
-									{t("sequenceDiagramPanel.participantsHeading", "Beteiligte")}
+									{t("sequenceDiagramPanel.participantsHeading", "Participants")}
 								</h4>
 							</div>
 							{participants.length === 0 && (
 								<p className="canvas-editor__sequence-help">
 									{t(
 										"sequenceDiagramPanel.participantsHint",
-										"Wer ist beteiligt? Füge Personen oder Systeme hinzu.",
+										"Who is involved? Add people or systems.",
 									)}
 								</p>
 							)}
@@ -413,7 +413,7 @@ export function CanvasEditorSequenceDiagramPanel({
 										<Plus />
 										{t(
 											"sequenceDiagramPanel.addParticipant",
-											"Beteiligten hinzufügen",
+											"Add participant",
 										)}
 									</button>
 								)}
@@ -430,7 +430,7 @@ export function CanvasEditorSequenceDiagramPanel({
 										value={participantKind}
 										aria-label={t(
 											"sequenceDiagramPanel.participantType",
-											"Art des Beteiligten",
+											"Participant type",
 										)}
 										onChange={(event) =>
 											setParticipantKind(
@@ -452,11 +452,11 @@ export function CanvasEditorSequenceDiagramPanel({
 										}
 										aria-label={t(
 											"sequenceDiagramPanel.participantName",
-											"Name des Beteiligten",
+											"Participant name",
 										)}
 										placeholder={t(
 											"sequenceDiagramPanel.participantPlaceholder",
-											"z. B. Kunde oder Service",
+											"e.g. Customer or Service",
 										)}
 									/>
 									<button
@@ -467,7 +467,7 @@ export function CanvasEditorSequenceDiagramPanel({
 										}
 										aria-label={t(
 											"sequenceDiagramPanel.addParticipant",
-											"Beteiligten hinzufügen",
+											"Add participant",
 										)}
 									>
 										<Check />
@@ -477,7 +477,7 @@ export function CanvasEditorSequenceDiagramPanel({
 						</section>
 						<section className="canvas-editor__sequence-steps-section">
 							<div className="canvas-editor__sequence-steps-heading">
-								<h4>{t("sequenceDiagramPanel.steps", "Schritte")}</h4>
+								<h4>{t("sequenceDiagramPanel.steps", "Steps")}</h4>
 								<strong>{steps.length}</strong>
 							</div>
 							{steps.length > 0 && (
@@ -493,11 +493,11 @@ export function CanvasEditorSequenceDiagramPanel({
 													disabled={!onMoveMessage || index === 0}
 													aria-label={t(
 														"sequenceDiagramPanel.moveUp",
-														"Schritt nach oben",
+														"Move step up",
 													)}
 													title={t(
 														"sequenceDiagramPanel.moveUp",
-														"Schritt nach oben",
+														"Move step up",
 													)}
 													onClick={() =>
 														activeDiagram &&
@@ -520,11 +520,11 @@ export function CanvasEditorSequenceDiagramPanel({
 													}
 													aria-label={t(
 														"sequenceDiagramPanel.moveDown",
-														"Schritt nach unten",
+														"Move step down",
 													)}
 													title={t(
 														"sequenceDiagramPanel.moveDown",
-														"Schritt nach unten",
+														"Move step down",
 													)}
 													onClick={() =>
 														activeDiagram &&
@@ -559,7 +559,7 @@ export function CanvasEditorSequenceDiagramPanel({
 												<strong title={step.label}>
 													{step.kind === "return" && (
 														<small>
-															{t("sequenceDiagramPanel.answer", "Antwort")}:{" "}
+															{t("sequenceDiagramPanel.answer", "Response")}:{" "}
 														</small>
 													)}
 													{step.label}
@@ -571,11 +571,11 @@ export function CanvasEditorSequenceDiagramPanel({
 													disabled={!onAddMessage}
 													aria-label={t(
 														"sequenceDiagramPanel.replyToStep",
-														"Antwort hinzufügen",
+														"Add reply",
 													)}
 													title={t(
 														"sequenceDiagramPanel.replyToStep",
-														"Antwort hinzufügen",
+														"Add reply",
 													)}
 													onClick={() => {
 														setEditingEventIndex(null);
@@ -593,8 +593,8 @@ export function CanvasEditorSequenceDiagramPanel({
 												<button
 													type="button"
 													disabled={!onUpdateMessage}
-													aria-label={t("common.edit", "Bearbeiten")}
-													title={t("common.edit", "Bearbeiten")}
+													aria-label={t("common.edit", "Edit")}
+													title={t("common.edit", "Edit")}
 													onClick={() => {
 														setEditingEventIndex(step.eventIndex);
 														setStepForm({
@@ -611,8 +611,8 @@ export function CanvasEditorSequenceDiagramPanel({
 												<button
 													type="button"
 													disabled={!onDeleteMessage}
-													aria-label={t("common.delete", "Löschen")}
-													title={t("common.delete", "Löschen")}
+													aria-label={t("common.delete", "Delete")}
+													title={t("common.delete", "Delete")}
 													onClick={() => {
 														if (activeDiagram)
 															onDeleteMessage?.(
@@ -636,7 +636,7 @@ export function CanvasEditorSequenceDiagramPanel({
 								<p className="canvas-editor__sequence-help">
 									{t(
 										"sequenceDiagramPanel.builderEmpty",
-										"Lege zuerst die Beteiligten an. Danach kannst du sie mit Schritten verbinden.",
+										"Add participants first, then connect them with steps.",
 									)}
 								</p>
 							) : (
@@ -650,21 +650,21 @@ export function CanvasEditorSequenceDiagramPanel({
 								>
 									<strong className="canvas-editor__sequence-composer-title">
 										{editingEventIndex !== null
-											? t("sequenceDiagramPanel.editStep", "Schritt bearbeiten")
+											? t("sequenceDiagramPanel.editStep", "Edit step")
 											: stepForm.kind === "return"
 												? t(
 														"sequenceDiagramPanel.replyToStep",
-														"Antwort hinzufügen",
+														"Add reply",
 													)
 												: t(
 														"sequenceDiagramPanel.nextStep",
-														"Nächster Schritt",
+														"Next step",
 													)}
 									</strong>
 									<div className="canvas-editor__sequence-sentence-composer">
 										<select
 											value={fromParticipantId}
-											aria-label={t("sequenceDiagramPanel.from", "Von")}
+											aria-label={t("sequenceDiagramPanel.from", "From")}
 											onChange={(event) =>
 												setStepForm({
 													...resolvedForm,
@@ -682,7 +682,7 @@ export function CanvasEditorSequenceDiagramPanel({
 										<select
 											value={toParticipantId}
 											disabled={stepForm.kind === "self"}
-											aria-label={t("sequenceDiagramPanel.to", "An")}
+											aria-label={t("sequenceDiagramPanel.to", "To")}
 											onChange={(event) =>
 												setStepForm({
 													...resolvedForm,
@@ -705,10 +705,10 @@ export function CanvasEditorSequenceDiagramPanel({
 													label: event.target.value,
 												})
 											}
-											aria-label={t("sequenceDiagramPanel.action", "Aktion")}
+											aria-label={t("sequenceDiagramPanel.action", "Action")}
 											placeholder={t(
 												"sequenceDiagramPanel.actionPlaceholder",
-												"Was passiert?",
+												"What happens?",
 											)}
 										/>
 									</div>
@@ -716,15 +716,15 @@ export function CanvasEditorSequenceDiagramPanel({
 										<button type="submit" disabled={!canSave}>
 											{editingEventIndex !== null ? <Check /> : <Plus />}
 											{editingEventIndex !== null
-												? t("common.save", "Speichern")
+												? t("common.save", "Save")
 												: stepForm.kind === "return"
 													? t(
 															"sequenceDiagramPanel.replyToStep",
-															"Antwort hinzufügen",
+															"Add reply",
 														)
 													: t(
 															"sequenceDiagramPanel.addStep",
-															"Schritt hinzufügen",
+															"Add step",
 														)}
 										</button>
 										{(editingEventIndex !== null ||
@@ -736,7 +736,7 @@ export function CanvasEditorSequenceDiagramPanel({
 													setStepForm(EMPTY_FORM);
 												}}
 											>
-												{t("common.cancel", "Abbrechen")}
+												{t("common.cancel", "Cancel")}
 											</button>
 										)}
 									</div>
@@ -749,7 +749,7 @@ export function CanvasEditorSequenceDiagramPanel({
 											<h4>
 												{t(
 													"sequenceDiagramPanel.fragmentsHeading",
-													"Bedingungen & Wiederholungen",
+													"Conditions & repetitions",
 												)}
 											</h4>
 											<ul>
@@ -760,10 +760,10 @@ export function CanvasEditorSequenceDiagramPanel({
 														<button
 															type="button"
 															disabled={!onDeleteFragment}
-															aria-label={`${t("sequenceDiagramPanel.deleteFragment", "Abschnitt löschen")}: ${fragment.label}`}
+															aria-label={`${t("sequenceDiagramPanel.deleteFragment", "Delete section")}: ${fragment.label}`}
 															title={t(
 																"sequenceDiagramPanel.deleteFragment",
-																"Abschnitt löschen",
+																"Delete section",
 															)}
 															onClick={() =>
 																onDeleteFragment?.(
@@ -782,7 +782,7 @@ export function CanvasEditorSequenceDiagramPanel({
 									<p className="canvas-editor__sequence-help">
 										{t(
 											"sequenceDiagramPanel.liveHint",
-											"Änderungen erscheinen direkt im Diagramm.",
+											"Changes appear directly in the diagram.",
 										)}
 									</p>
 									<div className="canvas-editor__sequence-structure-disclosure">
@@ -794,7 +794,7 @@ export function CanvasEditorSequenceDiagramPanel({
 											<GitBranch />
 											{t(
 												"sequenceDiagramPanel.moreOptions",
-												"Weitere Optionen",
+												"More options",
 											)}
 											{structureOpen ? <ChevronDown /> : <ChevronRight />}
 										</button>
@@ -803,7 +803,7 @@ export function CanvasEditorSequenceDiagramPanel({
 												<p className="canvas-editor__sequence-help">
 													{t(
 														"sequenceDiagramPanel.wrapHint",
-														"Bedingung oder Wiederholung um den gesamten Ablauf legen.",
+														"Wrap the entire flow in a condition or repetition.",
 													)}
 												</p>
 												<form
@@ -817,11 +817,11 @@ export function CanvasEditorSequenceDiagramPanel({
 																(structureKind === "repeat"
 																	? t(
 																			"sequenceDiagramPanel.repeat",
-																			"Wiederholung",
+																			"Repetition",
 																		)
 																	: t(
 																			"sequenceDiagramPanel.condition",
-																			"Bedingung",
+																			"Condition",
 																		)),
 														});
 														setStructureLabel("");
@@ -832,7 +832,7 @@ export function CanvasEditorSequenceDiagramPanel({
 														value={structureKind}
 														aria-label={t(
 															"sequenceDiagramPanel.structureType",
-															"Art des Abschnitts",
+															"Section type",
 														)}
 														onChange={(event) =>
 															setStructureKind(
@@ -841,10 +841,10 @@ export function CanvasEditorSequenceDiagramPanel({
 														}
 													>
 														<option value="condition">
-															{t("sequenceDiagramPanel.condition", "Bedingung")}
+															{t("sequenceDiagramPanel.condition", "Condition")}
 														</option>
 														<option value="repeat">
-															{t("sequenceDiagramPanel.repeat", "Wiederholung")}
+															{t("sequenceDiagramPanel.repeat", "Repetition")}
 														</option>
 													</select>
 													<input
@@ -854,23 +854,23 @@ export function CanvasEditorSequenceDiagramPanel({
 														}
 														aria-label={t(
 															"sequenceDiagramPanel.structureLabel",
-															"Beschreibung des Abschnitts",
+															"Section description",
 														)}
 														placeholder={
 															structureKind === "repeat"
 																? t(
 																		"sequenceDiagramPanel.repeatPlaceholder",
-																		"Solange ...",
+																		"As long as ...",
 																	)
 																: t(
 																		"sequenceDiagramPanel.conditionPlaceholder",
-																		"Wenn ...",
+																		"If ...",
 																	)
 														}
 													/>
 													<button type="submit" disabled={!onAddFragment}>
 														<Plus />
-														{t("sequenceDiagramPanel.add", "Hinzufügen")}
+														{t("sequenceDiagramPanel.add", "Add")}
 													</button>
 												</form>
 											</>
@@ -890,7 +890,7 @@ export function CanvasEditorSequenceDiagramPanel({
 									<FileText />
 									{t(
 										"sequenceDiagramPanel.describeOptional",
-										"Optional: mit einer Beschreibung starten",
+										"Optional: start with a description",
 									)}
 									{descriptionOpen ? <ChevronDown /> : <ChevronRight />}
 								</button>
@@ -899,7 +899,7 @@ export function CanvasEditorSequenceDiagramPanel({
 										<label htmlFor={descriptionId}>
 											{t(
 												"sequenceDiagramPanel.describeLabel",
-												"Ablauf kurz beschreiben",
+												"Describe the flow briefly",
 											)}
 										</label>
 										<textarea
@@ -908,14 +908,14 @@ export function CanvasEditorSequenceDiagramPanel({
 											rows={3}
 											placeholder={t(
 												"sequenceDiagramPanel.descriptionExample",
-												"Ein Kunde sendet eine Bestellung.\nDer Service prüft die Daten über die API.",
+												"A customer sends an order.\nThe service checks the data through the API.",
 											)}
 											onChange={(event) => setDescription(event.target.value)}
 										/>
 										<p className="canvas-editor__sequence-help">
 											{t(
 												"sequenceDiagramPanel.descriptionHint",
-												"Einfache Sätze mit Kunde, Service, API oder Datenbank werden erkannt. Prüfe danach die Schritte.",
+												"Simple sentences with customer, service, API or database are recognized. Check the steps afterwards.",
 											)}
 										</p>
 										<div className="canvas-editor__sequence-description-actions">
@@ -927,7 +927,7 @@ export function CanvasEditorSequenceDiagramPanel({
 												<Plus />
 												{t(
 													"sequenceDiagramPanel.createFromDescription",
-													"Ablauf erstellen",
+													"Create flow",
 												)}
 											</button>
 										</div>
@@ -949,7 +949,7 @@ export function CanvasEditorSequenceDiagramPanel({
 								onClick={onClose}
 							>
 								<Check />
-								{t("sequenceDiagramPanel.done", "Fertig")}
+								{t("sequenceDiagramPanel.done", "Done")}
 							</button>
 						)}
 						<button
@@ -957,7 +957,7 @@ export function CanvasEditorSequenceDiagramPanel({
 							className="canvas-editor__sequence-advanced-link"
 							onClick={() => setActiveTab("mermaid")}
 						>
-							{t("sequenceDiagramPanel.advanced", "Erweitert")}
+							{t("sequenceDiagramPanel.advanced", "Advanced")}
 							<ChevronRight />
 						</button>
 					</footer>
@@ -967,7 +967,7 @@ export function CanvasEditorSequenceDiagramPanel({
 					<div className="canvas-editor__sequence-body">
 						<label className="canvas-editor__sequence-source-label">
 							<span>
-								{t("sequenceDiagramPanel.source", "Mermaid-Sequenzsyntax")}
+								{t("sequenceDiagramPanel.source", "Mermaid sequence syntax")}
 							</span>
 							<textarea
 								value={source}
@@ -992,10 +992,10 @@ export function CanvasEditorSequenceDiagramPanel({
 							{canInsertMermaid ? <CheckCircle2 /> : <AlertCircle />}
 							<span>
 								{canInsertMermaid
-									? t("sequenceDiagramPanel.valid", "Diagramm ist bereit")
+									? t("sequenceDiagramPanel.valid", "Diagram is ready")
 									: t(
 											"sequenceDiagramPanel.invalid",
-											"Korrigiere vor dem Einfügen die Syntax",
+											"Fix the syntax before inserting",
 										)}
 							</span>
 							{canInsertMermaid && (
@@ -1012,7 +1012,7 @@ export function CanvasEditorSequenceDiagramPanel({
 										data-severity={diagnostic.severity}
 									>
 										<strong>
-											{t("sequenceDiagramPanel.line", "Zeile")}{" "}
+											{t("sequenceDiagramPanel.line", "Line")}{" "}
 											{diagnostic.line}:
 										</strong>{" "}
 										{diagnostic.message}
@@ -1029,7 +1029,7 @@ export function CanvasEditorSequenceDiagramPanel({
 							onClick={() => insertDiagram(source)}
 						>
 							<Workflow />
-							{t("sequenceDiagramPanel.insert", "Diagramm einfügen")}
+							{t("sequenceDiagramPanel.insert", "Insert diagram")}
 						</button>
 					</footer>
 				</>

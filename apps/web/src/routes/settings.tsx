@@ -69,13 +69,6 @@ import { Link, useSearchParams } from "react-router";
 
 type SettingsTab = "profile" | "team" | "api-keys" | "ai" | "system";
 
-const SCOPE_LABELS: Record<SkedraApiKeyScope, string> = {
-	"boards:read": "Boards lesen",
-	"boards:write": "Boards bearbeiten",
-	"members:write": "Mitglieder einladen",
-	"boards:delete": "Endgültig löschen",
-};
-
 const MCP_CLIENT_LABELS: Record<McpClient, string> = {
 	codex: "Codex",
 	cursor: "Cursor",
@@ -85,6 +78,12 @@ const MCP_CLIENT_LABELS: Record<McpClient, string> = {
 
 export function ApiKeysSettingsPage() {
 	const { t } = useI18n();
+	const scopeLabels: Record<SkedraApiKeyScope, string> = {
+		"boards:read": t("settings.apiKeys.scopeBoardsRead"),
+		"boards:write": t("settings.apiKeys.scopeBoardsWrite"),
+		"members:write": t("settings.apiKeys.scopeMembersWrite"),
+		"boards:delete": t("settings.apiKeys.scopeBoardsDelete"),
+	};
 	const utils = trpc.useUtils();
 	const { data: session, refetch: refetchSession } = authClient.useSession();
 	const { data: keys, isLoading: keysLoading } = trpc.apiKey.list.useQuery();
@@ -456,7 +455,7 @@ export function ApiKeysSettingsPage() {
 										</div>
 										<div className="flex items-center gap-1.5 self-start sm:self-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
 											<BadgeCheck className="h-3.5 w-3.5" />
-											Konto Aktiv
+											{t("settings.accountActive")}
 										</div>
 									</div>
 								</div>
@@ -465,7 +464,7 @@ export function ApiKeysSettingsPage() {
 							{/* Account Details Card */}
 							<div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
 								<h3 className="text-base font-semibold text-foreground mb-4">
-									Kontoinformationen
+									{t("settings.accountInfo")}
 								</h3>
 								<div className="mb-5 border-b border-border pb-5">
 									<ProfileImageEditor
@@ -489,7 +488,7 @@ export function ApiKeysSettingsPage() {
 											htmlFor="settings-display-name"
 											className="text-xs font-medium text-muted-foreground block mb-1"
 										>
-											Anzeigename
+											{t("settings.displayName")}
 										</label>
 										<Input
 											id="settings-display-name"
@@ -503,7 +502,7 @@ export function ApiKeysSettingsPage() {
 											htmlFor="settings-email"
 											className="text-xs font-medium text-muted-foreground block mb-1"
 										>
-											E-Mail Adresse
+											{t("settings.emailAddress")}
 										</label>
 										<Input
 											id="settings-email"
@@ -533,7 +532,7 @@ export function ApiKeysSettingsPage() {
 									</div>
 									<div>
 										<h2 className="text-lg font-semibold text-foreground">
-											Team-Mitglieder & Workspace
+											{t("workspaceSettings.teamTabTitle")}
 										</h2>
 										<p className="text-sm text-muted-foreground">
 											{t("workspaceSettings.teamTabIntro")}
@@ -545,10 +544,10 @@ export function ApiKeysSettingsPage() {
 							{/* Update Team Name Row */}
 							<div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
 								<h3 className="text-base font-semibold text-foreground">
-									Arbeitsbereich Name
+									{t("workspaceSettings.workspaceName")}
 								</h3>
 								<p className="text-sm text-muted-foreground mt-0.5">
-									Gib deinem Workspace einen individuellen Namen.
+									{t("workspaceSettings.workspaceNameHint")}
 								</p>
 								{teamLoading ? (
 									<div className="mt-4">
@@ -558,7 +557,7 @@ export function ApiKeysSettingsPage() {
 									<div className="mt-4 flex flex-col sm:flex-row gap-3">
 										<Input
 											className="flex-1"
-											placeholder="z. B. Mein Team, Agentur XY"
+											placeholder={t("workspaceSettings.workspaceNamePlaceholder")}
 											value={
 												teamNameDraft !== ""
 													? teamNameDraft
@@ -582,7 +581,7 @@ export function ApiKeysSettingsPage() {
 											) : (
 												<Check className="mr-2 h-4 w-4" />
 											)}
-											Speichern
+											{t("common.save")}
 										</Button>
 									</div>
 								)}
@@ -712,7 +711,7 @@ export function ApiKeysSettingsPage() {
 															);
 														}}
 													/>
-													{SCOPE_LABELS[scope]}
+													{scopeLabels[scope]}
 												</label>
 											))}
 										</div>
@@ -787,7 +786,7 @@ export function ApiKeysSettingsPage() {
 													</div>
 													<p className="text-[11px] text-muted-foreground font-sans">
 														{key.scopes
-															.map((scope) => SCOPE_LABELS[scope])
+															.map((scope) => scopeLabels[scope])
 															.join(" · ")}
 													</p>
 												</div>
@@ -909,7 +908,7 @@ export function ApiKeysSettingsPage() {
 								</div>
 							</div>
 
-							<McpConnectionsSettings scopeLabels={SCOPE_LABELS} />
+							<McpConnectionsSettings scopeLabels={scopeLabels} />
 						</div>
 					)}
 

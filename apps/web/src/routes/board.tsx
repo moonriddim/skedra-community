@@ -893,7 +893,7 @@ export function BoardPage() {
 		} catch (error) {
 			console.error("E2EE identity unlock failed", error);
 			setIdentityUnlockError(
-				"Die E2EE-Identity konnte nicht entsperrt oder gespeichert werden. Pruefe dein Konto-Passwort oder deinen E2EE-Sicherheitscode.",
+				t("whiteboardPage.identityRecoveryFailed"),
 			);
 		} finally {
 			setIdentityUnlockLoading(false);
@@ -1369,9 +1369,7 @@ export function BoardPage() {
 															{t("whiteboardPage.share.integrationsTitle")}
 														</p>
 														<p className="text-xs text-muted-foreground">
-															Notion schreibt/aktualisiert einen Embed-Block per
-															Notion API. Obsidian synchronisiert eine
-															Markdown-Datei über die Local REST API.
+															{t("whiteboardPage.share.integrationSyncHint")}
 														</p>
 														<div className="space-y-2">
 															<p className="text-xs font-medium uppercase text-muted-foreground">
@@ -1382,7 +1380,7 @@ export function BoardPage() {
 																onChange={(event) =>
 																	setNotionPageId(event.target.value)
 																}
-																placeholder="Page- oder Block-ID"
+																placeholder={t("whiteboardPage.share.notionPageIdPlaceholder")}
 															/>
 															<Input
 																value={notionToken}
@@ -1391,7 +1389,7 @@ export function BoardPage() {
 																}
 																placeholder={
 																	notionIntegration?.hasSecret
-																		? "Token gespeichert"
+																		? t("whiteboardPage.share.tokenStored")
 																		: "Notion Integration Token"
 																}
 																type="password"
@@ -1407,8 +1405,8 @@ export function BoardPage() {
 																	onClick={handleSaveNotionIntegration}
 																>
 																	{notionIntegration
-																		? "Speichern"
-																		: "Verbinden"}
+																		? t("common.save")
+																		: t("whiteboardPage.share.connectIntegration")}
 																</Button>
 																<Button
 																	variant="outline"
@@ -1424,7 +1422,7 @@ export function BoardPage() {
 																		})
 																	}
 																>
-																	Jetzt syncen
+																	{t("whiteboardPage.share.syncNow")}
 																</Button>
 															</div>
 															{notionIntegration?.lastSyncError ? (
@@ -1458,7 +1456,7 @@ export function BoardPage() {
 																}
 																placeholder={
 																	obsidianIntegration?.hasSecret
-																		? "API-Key gespeichert"
+																		? t("whiteboardPage.share.apiKeyStored")
 																		: "Local REST API-Key"
 																}
 																type="password"
@@ -1475,8 +1473,8 @@ export function BoardPage() {
 																	onClick={handleSaveObsidianIntegration}
 																>
 																	{obsidianIntegration
-																		? "Speichern"
-																		: "Verbinden"}
+																		? t("common.save")
+																		: t("whiteboardPage.share.connectIntegration")}
 																</Button>
 																<Button
 																	variant="outline"
@@ -1492,7 +1490,7 @@ export function BoardPage() {
 																		})
 																	}
 																>
-																	Jetzt syncen
+																	{t("whiteboardPage.share.syncNow")}
 																</Button>
 															</div>
 															{obsidianIntegration?.lastSyncError ? (
@@ -1512,7 +1510,7 @@ export function BoardPage() {
 																) : (
 																	<Copy className="mr-2 h-4 w-4" />
 																)}
-																Link kopieren
+																{t("whiteboardPage.share.copyNotionLink")}
 															</Button>
 															<Button
 																variant="outline"
@@ -1524,7 +1522,7 @@ export function BoardPage() {
 																) : (
 																	<Copy className="mr-2 h-4 w-4" />
 																)}
-																Markdown kopieren
+																{t("whiteboardPage.share.copyObsidianMarkdown")}
 															</Button>
 														</div>
 													</div>
@@ -1697,18 +1695,17 @@ export function BoardPage() {
 				<div className="absolute inset-x-4 top-20 z-[60] mx-auto max-w-md rounded-md border border-border bg-card/95 p-4 shadow-lg backdrop-blur">
 					<div className="mb-3 flex items-center gap-2">
 						<ShieldCheck className="h-4 w-4 text-primary" />
-						<p className="text-sm font-medium">E2EE-Board entsperren</p>
+						<p className="text-sm font-medium">{t("whiteboardPage.unlockBoardTitle")}</p>
 					</div>
 					<p className="mb-3 text-xs text-muted-foreground">
-						Dieses Board ist browserseitig verschlüsselt. Füge den Schlüssel ein
-						oder öffne einen Link mit Schlüssel-Fragment.
+						{t("whiteboardPage.unlockBoardHint")}
 					</p>
 					<div className="flex gap-2">
 						<Input
 							type="password"
 							value={e2eeKeyDraft}
 							onChange={(event) => setE2eeKeyDraft(event.target.value)}
-							placeholder="E2EE-Schlüssel"
+							placeholder={t("whiteboardPage.boardKeyPlaceholder")}
 						/>
 						<Button onClick={handleUseE2eeKey}>
 							<Check className="h-4 w-4" />
@@ -1720,9 +1717,7 @@ export function BoardPage() {
 							onSubmit={handleUnlockIdentityForBoard}
 						>
 							<p className="mb-2 text-xs text-muted-foreground">
-								Oder entsperre deine User-Identity mit deinem Konto-Passwort
-								oder E2EE-Sicherheitscode, um den gespeicherten
-								Board-Key-Umschlag zu oeffnen.
+								{t("whiteboardPage.recoverBoardHint")}
 							</p>
 							<div className="flex gap-2">
 								<Input
@@ -1731,7 +1726,7 @@ export function BoardPage() {
 									onChange={(event) =>
 										setIdentityUnlockPassword(event.target.value)
 									}
-									placeholder="Passwort oder E2EE-Sicherheitscode"
+									placeholder={t("boardCreation.unlockPassword")}
 								/>
 								<Button
 									type="submit"
@@ -1759,13 +1754,11 @@ export function BoardPage() {
 					<div className="mb-3 flex items-center gap-2">
 						<ShieldCheck className="h-4 w-4 text-primary" />
 						<p className="text-sm font-medium">
-							E2EE-Recovery fuer dieses Board speichern
+							{t("whiteboardPage.saveRecoveryTitle")}
 						</p>
 					</div>
 					<p className="mb-3 text-xs text-muted-foreground">
-						Entsperre deine User-Identity mit deinem Konto-Passwort oder
-						E2EE-Sicherheitscode, damit Skedra den Board-Schluessel als
-						Recovery-Umschlag fuer dich speichern oder aktualisieren kann.
+						{t("whiteboardPage.saveRecoveryHint")}
 					</p>
 					<form onSubmit={handleUnlockIdentityForBoard}>
 						<div className="flex gap-2">
@@ -1775,7 +1768,7 @@ export function BoardPage() {
 								onChange={(event) =>
 									setIdentityUnlockPassword(event.target.value)
 								}
-								placeholder="Passwort oder E2EE-Sicherheitscode"
+								placeholder={t("boardCreation.unlockPassword")}
 							/>
 							<Button
 								type="submit"
