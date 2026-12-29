@@ -1,47 +1,48 @@
+import { translate } from "@/lib/i18n";
 import { getCurrentLocale } from "@/stores/locale";
 import type { KanbanPriority } from "@skedra/canvas-core";
 
 export function getDefaultKanbanCardTitle(): string {
-	return getCurrentLocale() === "en" ? "New card" : "Neue Karte";
+	return translate(getCurrentLocale(), "canvas.kanban.newCard");
 }
 
 export function getDefaultKanbanListName(): string {
-	return getCurrentLocale() === "en" ? "New list" : "Neue Liste";
+	return translate(getCurrentLocale(), "kanbanDefaults.newList");
 }
 
 export function getDefaultKanbanBoardLists(): Array<{
 	name: string;
 	cards: string[];
 }> {
-	return getCurrentLocale() === "en"
-		? [
-				{ name: "To do", cards: ["Task 1", "Task 2"] },
-				{ name: "In progress", cards: ["Task 3"] },
-				{ name: "Done", cards: [] },
-			]
-		: [
-				{ name: "To Do", cards: ["Aufgabe 1", "Aufgabe 2"] },
-				{ name: "In Bearbeitung", cards: ["Aufgabe 3"] },
-				{ name: "Erledigt", cards: [] },
-			];
+	const locale = getCurrentLocale();
+	const task = (number: number) =>
+		translate(locale, "kanbanDefaults.task", { number });
+	return [
+		{
+			name: translate(locale, "kanbanDefaults.todo"),
+			cards: [task(1), task(2)],
+		},
+		{ name: translate(locale, "kanbanDefaults.inProgress"), cards: [task(3)] },
+		{ name: translate(locale, "kanbanDefaults.done"), cards: [] },
+	];
 }
+
+const priorities = [
+	{ value: "low", color: "#69DB7C" },
+	{ value: "medium", color: "#FFD43B" },
+	{ value: "high", color: "#FFA94D" },
+	{ value: "urgent", color: "#FF6B6B" },
+] as const;
 
 export function getKanbanPriorities(): {
 	value: KanbanPriority;
 	label: string;
 	color: string;
 }[] {
-	return getCurrentLocale() === "en"
-		? [
-				{ value: "low", label: "Low", color: "#69DB7C" },
-				{ value: "medium", label: "Medium", color: "#FFD43B" },
-				{ value: "high", label: "High", color: "#FFA94D" },
-				{ value: "urgent", label: "Urgent", color: "#FF6B6B" },
-			]
-		: [
-				{ value: "low", label: "Niedrig", color: "#69DB7C" },
-				{ value: "medium", label: "Mittel", color: "#FFD43B" },
-				{ value: "high", label: "Hoch", color: "#FFA94D" },
-				{ value: "urgent", label: "Dringend", color: "#FF6B6B" },
-			];
+	const locale = getCurrentLocale();
+	return priorities.map(({ value, color }) => ({
+		value,
+		color,
+		label: translate(locale, `canvas.kanban.${value}`),
+	}));
 }

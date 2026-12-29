@@ -7,8 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 
 export function SystemLibrarySettings() {
-	const { locale } = useI18n();
-	const de = locale === "de";
+	const { t } = useI18n();
 	const utils = trpc.useUtils();
 	const [selected, setSelected] = useState<string | null>(null);
 	const config = trpc.shapeLibrary.getCatalogConfig.useQuery();
@@ -32,36 +31,26 @@ export function SystemLibrarySettings() {
 	});
 	return (
 		<section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-			<h2 className="text-lg font-semibold">
-				{de ? "Bibliotheks-Katalog" : "Library catalog"}
-			</h2>
+			<h2 className="text-lg font-semibold">{t("libraryCatalog.title")}</h2>
 			<p className="mt-2 text-sm text-muted-foreground">
-				{de
-					? "Prüfe Bibliotheken, bevor du sie im Katalog dieser Instanz freigibst."
-					: "Review libraries before publishing them in this instance's catalog."}
+				{t("libraryCatalog.description")}
 			</p>
 			{config.isError || queue.isError ? (
 				<p role="alert" className="mt-4 text-sm text-destructive">
-					{de
-						? "Der Katalog konnte nicht geladen werden."
-						: "Could not load the catalog."}
+					{t("libraryCatalog.loadError")}
 				</p>
 			) : null}
 			{config.data?.mode === "remote" ? (
-				<p className="mt-4 text-sm">
-					{de
-						? "Die Freigaben verwaltet der Betreiber des konfigurierten Remote-Katalogs."
-						: "Submissions are reviewed by the configured remote catalog's operator."}
-				</p>
+				<p className="mt-4 text-sm">{t("libraryCatalog.remote")}</p>
 			) : null}
 			{queue.isLoading ? (
 				<output className="mt-4 block text-sm">
-					{de ? "Lädt …" : "Loading…"}
+					{t("libraryCatalog.loading")}
 				</output>
 			) : null}
 			{queue.data?.length === 0 ? (
 				<p className="mt-4 text-sm text-muted-foreground">
-					{de ? "Keine ausstehenden Einreichungen." : "No pending submissions."}
+					{t("libraryCatalog.empty")}
 				</p>
 			) : null}
 			<ul className="mt-4 space-y-3">
@@ -75,7 +64,7 @@ export function SystemLibrarySettings() {
 								<h3 className="font-medium">{submission.name}</h3>
 								<p className="text-xs text-muted-foreground">
 									{submission.author} · {submission.itemCount}{" "}
-									{de ? "Elemente" : "items"}
+									{t("libraryCatalog.items")}
 								</p>
 							</div>
 							<Button
@@ -86,7 +75,7 @@ export function SystemLibrarySettings() {
 									review.reset();
 								}}
 							>
-								{de ? "Prüfen" : "Review"}
+								{t("libraryCatalog.review")}
 							</Button>
 						</div>
 						{submission.description ? (
@@ -97,13 +86,11 @@ export function SystemLibrarySettings() {
 						{selected === submission.id ? (
 							<div className="mt-4 border-t border-border pt-4">
 								{preview.isLoading ? (
-									<output>{de ? "Vorschau lädt …" : "Loading preview…"}</output>
+									<output>{t("libraryCatalog.loadingPreview")}</output>
 								) : null}
 								{preview.isError ? (
 									<p role="alert" className="text-sm text-destructive">
-										{de
-											? "Vorschau konnte nicht geladen werden."
-											: "Could not load the preview."}
+										{t("libraryCatalog.previewError")}
 									</p>
 								) : null}
 								{preview.data ? (
@@ -138,7 +125,7 @@ export function SystemLibrarySettings() {
 														);
 												}}
 											>
-												{de ? "Datei herunterladen" : "Download file"}
+												{t("libraryCatalog.download")}
 											</Button>
 											<Button
 												size="sm"
@@ -150,7 +137,7 @@ export function SystemLibrarySettings() {
 													})
 												}
 											>
-												{de ? "Freigeben" : "Approve"}
+												{t("libraryCatalog.approve")}
 											</Button>
 											<Button
 												variant="outline"
@@ -160,7 +147,7 @@ export function SystemLibrarySettings() {
 													review.mutate({ id: submission.id, action: "reject" })
 												}
 											>
-												{de ? "Ablehnen" : "Reject"}
+												{t("libraryCatalog.reject")}
 											</Button>
 										</div>
 									</>

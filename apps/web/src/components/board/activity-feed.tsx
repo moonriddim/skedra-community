@@ -9,7 +9,7 @@ import { Link } from "react-router";
 import { activityIcons, formatActivityMessage } from "./activity-feed-utils";
 
 export function ActivityFeed() {
-	const { t } = useI18n();
+	const { locale, t } = useI18n();
 	const { data: activities, isLoading } = trpc.whiteboard.listActivity.useQuery(
 		{ limit: 25 },
 	);
@@ -55,7 +55,7 @@ export function ActivityFeed() {
 										{formatActivityMessage(t, item, "library")}
 									</p>
 									<p className="mt-1 text-xs text-muted-foreground">
-										{new Date(item.createdAt).toLocaleString()}
+										{new Date(item.createdAt).toLocaleString(locale)}
 									</p>
 									{canOpen && (
 										<Link

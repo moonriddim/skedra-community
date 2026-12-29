@@ -1,3 +1,4 @@
+import { translate } from "@/lib/i18n";
 import { getCurrentLocale } from "@/stores/locale";
 import {
 	buildStickyNoteModeChange,
@@ -13,23 +14,19 @@ export {
 	isStickyNote,
 };
 
+const colors = [
+	{ key: "yellow", value: "#FFF3BF" },
+	{ key: "green", value: "#D3F9D8" },
+	{ key: "blue", value: "#D0EBFF" },
+	{ key: "pink", value: "#FFD6E0" },
+	{ key: "orange", value: "#FFE0CC" },
+	{ key: "purple", value: "#E5DBFF" },
+];
+
 export function getStickyColors() {
 	const locale = getCurrentLocale();
-	return locale === "en"
-		? [
-				{ name: "Yellow", value: "#FFF3BF" },
-				{ name: "Green", value: "#D3F9D8" },
-				{ name: "Blue", value: "#D0EBFF" },
-				{ name: "Pink", value: "#FFD6E0" },
-				{ name: "Orange", value: "#FFE0CC" },
-				{ name: "Purple", value: "#E5DBFF" },
-			]
-		: [
-				{ name: "Gelb", value: "#FFF3BF" },
-				{ name: "Gruen", value: "#D3F9D8" },
-				{ name: "Blau", value: "#D0EBFF" },
-				{ name: "Rosa", value: "#FFD6E0" },
-				{ name: "Orange", value: "#FFE0CC" },
-				{ name: "Lila", value: "#E5DBFF" },
-			];
+	return colors.map(({ key, value }) => ({
+		name: translate(locale, `stickyNotes.colors.${key}`),
+		value,
+	}));
 }

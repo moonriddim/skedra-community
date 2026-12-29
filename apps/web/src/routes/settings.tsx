@@ -69,13 +69,6 @@ import { Link, useSearchParams } from "react-router";
 
 type SettingsTab = "profile" | "team" | "api-keys" | "ai" | "system";
 
-const SCOPE_LABELS: Record<SkedraApiKeyScope, string> = {
-	"boards:read": "Boards lesen",
-	"boards:write": "Boards bearbeiten",
-	"members:write": "Mitglieder einladen",
-	"boards:delete": "Endgültig löschen",
-};
-
 const MCP_CLIENT_LABELS: Record<McpClient, string> = {
 	codex: "Codex",
 	cursor: "Cursor",
@@ -84,7 +77,16 @@ const MCP_CLIENT_LABELS: Record<McpClient, string> = {
 };
 
 export function ApiKeysSettingsPage() {
-	const { t } = useI18n();
+	const { t, locale } = useI18n();
+	const scopeLabels = useMemo<Record<SkedraApiKeyScope, string>>(
+		() => ({
+			"boards:read": t("accountSettings.readBoards"),
+			"boards:write": t("accountSettings.editBoards"),
+			"members:write": t("accountSettings.inviteMembers"),
+			"boards:delete": t("project.canvasLibrary.deletePermanentAction"),
+		}),
+		[t],
+	);
 	const utils = trpc.useUtils();
 	const { data: session, refetch: refetchSession } = authClient.useSession();
 	const { data: keys, isLoading: keysLoading } = trpc.apiKey.list.useQuery();
@@ -337,7 +339,7 @@ export function ApiKeysSettingsPage() {
 							</p>
 						</div>
 						<h1 className="mt-1 text-2xl font-semibold text-foreground">
-							{t("settingsCenter.title") ?? "Einstellungen"}
+							{t("settingsCenter.title")}
 						</h1>
 					</div>
 
@@ -352,7 +354,7 @@ export function ApiKeysSettingsPage() {
 							}`}
 						>
 							<User className="h-4 w-4" />
-							<span>Mein Profil</span>
+							<span>{t("accountSettings.myProfile")}</span>
 						</button>
 						{showTeamTab ? (
 							<button
@@ -365,7 +367,7 @@ export function ApiKeysSettingsPage() {
 								}`}
 							>
 								<Users className="h-4 w-4" />
-								<span>Team-Mitglieder</span>
+								<span>{t("accountSettings.teamMembers")}</span>
 							</button>
 						) : null}
 
@@ -379,7 +381,7 @@ export function ApiKeysSettingsPage() {
 							}`}
 						>
 							<KeyRound className="h-4 w-4" />
-							<span>API Keys & MCP</span>
+							<span>{t("settings.apiKeys.title")}</span>
 						</button>
 						<button
 							type="button"
@@ -456,7 +458,7 @@ export function ApiKeysSettingsPage() {
 										</div>
 										<div className="flex items-center gap-1.5 self-start sm:self-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
 											<BadgeCheck className="h-3.5 w-3.5" />
-											Konto Aktiv
+											{t("accountSettings.active")}
 										</div>
 									</div>
 								</div>
@@ -465,7 +467,7 @@ export function ApiKeysSettingsPage() {
 							{/* Account Details Card */}
 							<div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
 								<h3 className="text-base font-semibold text-foreground mb-4">
-									Kontoinformationen
+									{t("accountSettings.details")}
 								</h3>
 								<div className="mb-5 border-b border-border pb-5">
 									<ProfileImageEditor
@@ -489,7 +491,7 @@ export function ApiKeysSettingsPage() {
 											htmlFor="settings-display-name"
 											className="text-xs font-medium text-muted-foreground block mb-1"
 										>
-											Anzeigename
+											{t("accountSettings.displayName")}
 										</label>
 										<Input
 											id="settings-display-name"
@@ -503,7 +505,7 @@ export function ApiKeysSettingsPage() {
 											htmlFor="settings-email"
 											className="text-xs font-medium text-muted-foreground block mb-1"
 										>
-											E-Mail Adresse
+											{t("accountSettings.emailAddress")}
 										</label>
 										<Input
 											id="settings-email"
@@ -533,7 +535,7 @@ export function ApiKeysSettingsPage() {
 									</div>
 									<div>
 										<h2 className="text-lg font-semibold text-foreground">
-											Team-Mitglieder & Workspace
+											{t("accountSettings.teamAndWorkspace")}
 										</h2>
 										<p className="text-sm text-muted-foreground">
 											{t("workspaceSettings.teamTabIntro")}
@@ -545,10 +547,10 @@ export function ApiKeysSettingsPage() {
 							{/* Update Team Name Row */}
 							<div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
 								<h3 className="text-base font-semibold text-foreground">
-									Arbeitsbereich Name
+									{t("accountSettings.workspaceName")}
 								</h3>
 								<p className="text-sm text-muted-foreground mt-0.5">
-									Gib deinem Workspace einen individuellen Namen.
+									{t("accountSettings.workspaceNameHint")}
 								</p>
 								{teamLoading ? (
 									<div className="mt-4">
@@ -558,7 +560,7 @@ export function ApiKeysSettingsPage() {
 									<div className="mt-4 flex flex-col sm:flex-row gap-3">
 										<Input
 											className="flex-1"
-											placeholder="z. B. Mein Team, Agentur XY"
+											placeholder={t("workspaceSetup.placeholder")}
 											value={
 												teamNameDraft !== ""
 													? teamNameDraft
@@ -582,7 +584,7 @@ export function ApiKeysSettingsPage() {
 											) : (
 												<Check className="mr-2 h-4 w-4" />
 											)}
-											Speichern
+											{t("common.save")}
 										</Button>
 									</div>
 								)}
@@ -712,7 +714,7 @@ export function ApiKeysSettingsPage() {
 															);
 														}}
 													/>
-													{SCOPE_LABELS[scope]}
+													{scopeLabels[scope]}
 												</label>
 											))}
 										</div>
@@ -753,7 +755,7 @@ export function ApiKeysSettingsPage() {
 															{t("settings.apiKeys.createdAt", {
 																date: new Date(
 																	key.createdAt,
-																).toLocaleDateString(),
+																).toLocaleDateString(locale),
 															})}
 														</span>
 														{key.lastUsedAt && (
@@ -765,7 +767,7 @@ export function ApiKeysSettingsPage() {
 																	{t("settings.apiKeys.lastUsed", {
 																		date: new Date(
 																			key.lastUsedAt,
-																		).toLocaleDateString(),
+																		).toLocaleDateString(locale),
 																	})}
 																</span>
 															</>
@@ -779,7 +781,7 @@ export function ApiKeysSettingsPage() {
 																	{t("settings.apiKeys.expiresAt", {
 																		date: new Date(
 																			key.expiresAt,
-																		).toLocaleDateString(),
+																		).toLocaleDateString(locale),
 																	})}
 																</span>
 															</>
@@ -787,7 +789,7 @@ export function ApiKeysSettingsPage() {
 													</div>
 													<p className="text-[11px] text-muted-foreground font-sans">
 														{key.scopes
-															.map((scope) => SCOPE_LABELS[scope])
+															.map((scope) => scopeLabels[scope])
 															.join(" · ")}
 													</p>
 												</div>
@@ -909,7 +911,7 @@ export function ApiKeysSettingsPage() {
 								</div>
 							</div>
 
-							<McpConnectionsSettings scopeLabels={SCOPE_LABELS} />
+							<McpConnectionsSettings scopeLabels={scopeLabels} />
 						</div>
 					)}
 

@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { CanvasScene, getCanvasPreviewBounds } from "@skedra/canvas-core";
 import type { CanvasElement } from "@skedra/canvas-core";
 import { CanvasRenderer } from "@skedra/canvas-react";
@@ -17,6 +18,7 @@ export function WhiteboardCardPreview({
 	canvasBg,
 	emptyLabel,
 }: WhiteboardCardPreviewProps) {
+	const { t } = useI18n();
 	const scene = useMemo(() => CanvasScene.from(elements), [elements]);
 	const bounds = useMemo(
 		() => getCanvasPreviewBounds(elements.values()),
@@ -42,9 +44,9 @@ export function WhiteboardCardPreview({
 					className="h-full w-full"
 					viewBox={`${bounds.minX} ${bounds.minY} ${bounds.width} ${bounds.height}`}
 					preserveAspectRatio="xMidYMid meet"
-					aria-label="Board preview"
+					aria-label={t("canvasExtras.preview")}
 				>
-					<title>Board preview</title>
+					<title>{t("canvasExtras.preview")}</title>
 					<rect
 						x={bounds.minX}
 						y={bounds.minY}

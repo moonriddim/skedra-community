@@ -3,6 +3,7 @@
  */
 
 import { CanvasRenderer } from "@/components/canvas/canvas-renderer";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { CanvasScene, getCombinedBBox } from "@skedra/canvas-core";
 import type { CanvasElement } from "@skedra/canvas-core";
@@ -18,6 +19,7 @@ export function LibraryItemPreview({
 	elements,
 	className,
 }: LibraryItemPreviewProps) {
+	const { t } = useI18n();
 	const { scene, viewBox, background } = useMemo(() => {
 		const bbox = getCombinedBBox(elements);
 		const padding = 10;
@@ -56,7 +58,7 @@ export function LibraryItemPreview({
 				preserveAspectRatio="xMidYMid meet"
 				aria-hidden
 			>
-				<title>Library item preview</title>
+				<title>{t("canvasExtras.itemPreview")}</title>
 				<CanvasRenderer scene={scene} selectedIds={new Set()} />
 			</svg>
 		</div>

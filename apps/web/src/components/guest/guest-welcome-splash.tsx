@@ -43,69 +43,45 @@ export function GuestWelcomeSplash({
 			<div className="studio-welcome-scroll">
 				<section
 					className="studio-welcome"
-					aria-label={
-						locale === "de" ? "Willkommen bei Skedra" : "Welcome to Skedra"
-					}
+					aria-label={t("guestWelcome.label")}
 				>
 					<BrandLogo markClassName="h-10 w-10" wordmarkClassName="text-2xl" />
-					<p className="studio-welcome-kicker">
-						{locale === "de"
-							? "GROSSE IDEEN FANGEN KLEIN AN."
-							: "BIG IDEAS START SMALL."}
-					</p>
+					<p className="studio-welcome-kicker">{t("guestWelcome.kicker")}</p>
 					<h1>
-						{locale === "de" ? "Was geht dir" : "What's on"}
+						{t("guestWelcome.headline")}
 						<br />
-						<span>{locale === "de" ? "durch den Kopf?" : "your mind?"}</span>
+						<span>{t("guestWelcome.highlight")}</span>
 					</h1>
 					<p className="studio-welcome-description">
-						{locale === "de"
-							? "Eine Idee, ein Plan, ein erster Strich. Hier ist Platz dafür."
-							: "An idea, a plan, a first sketch. There's room for it here."}
+						{t("guestWelcome.description")}
 					</p>
 					<div className="studio-start-actions">
 						<button type="button" onClick={() => setActiveTool("freehand")}>
 							<PenLine />
-							<strong>
-								{locale === "de" ? "Loszeichnen" : "Start drawing"}
-							</strong>
-							<span>
-								{locale === "de" ? "Einfach anfangen" : "Make your first mark"}
-							</span>
+							<strong>{t("guestWelcome.draw")}</strong>
+							<span>{t("guestWelcome.drawHint")}</span>
 							<ArrowRight />
 						</button>
 						<button type="button" onClick={() => setActivePanel("sticky")}>
 							<StickyNote />
-							<strong>
-								{locale === "de" ? "Ideen sammeln" : "Collect ideas"}
-							</strong>
-							<span>
-								{locale === "de" ? "Mit Sticky Notes" : "With sticky notes"}
-							</span>
+							<strong>{t("guestWelcome.ideas")}</strong>
+							<span>{t("guestWelcome.ideasHint")}</span>
 							<ArrowRight />
 						</button>
 						<button type="button" onClick={onOpenFile}>
 							<FolderOpen />
-							<strong>
-								{locale === "de" ? "Board öffnen" : "Open a board"}
-							</strong>
-							<span>
-								{locale === "de" ? "Datei importieren" : "Import a file"}
-							</span>
+							<strong>{t("guestWelcome.open")}</strong>
+							<span>{t("guestWelcome.openHint")}</span>
 							<ArrowRight />
 						</button>
 					</div>
 					<div className="studio-welcome-cloud">
 						<div>
 							<Cloud />
-							<span>
-								{locale === "de"
-									? "Gemeinsam wird mehr daraus."
-									: "Better ideas, together."}
-							</span>
+							<span>{t("guestWelcome.together")}</span>
 						</div>
 						<button type="button" onClick={onOpenLiveCollaboration}>
-							{locale === "de" ? "Zusammenarbeiten" : "Collaborate"}
+							{t("guestWelcome.collaborate")}
 							<ArrowRight />
 						</button>
 					</div>
@@ -114,12 +90,10 @@ export function GuestWelcomeSplash({
 					</p>
 					<nav
 						className="studio-welcome-links"
-						aria-label={
-							locale === "de" ? "Mehr über Skedra" : "More about Skedra"
-						}
+						aria-label={t("guestWelcome.more")}
 					>
 						<Link to={publicPath("/whiteboard")}>
-							{locale === "de" ? "Skedra entdecken" : "Discover Skedra"}
+							{t("guestWelcome.discover")}
 						</Link>
 						<button type="button" onClick={onOpenHelp}>
 							<HelpCircle />
@@ -130,7 +104,7 @@ export function GuestWelcomeSplash({
 						</button>
 						<a href={DISCORD_URL} target="_blank" rel="noreferrer">
 							<Users />
-							Community
+							{t("guestWelcome.community")}
 						</a>
 						{!isLoggedIn && (
 							<Link

@@ -55,6 +55,7 @@ function BoardOwnershipBadges({
 	presentationShareEnabled,
 	variant,
 }: BoardOwnershipBadgesProps) {
+	const { t } = useI18n();
 	const sharedClass =
 		variant === "overlay"
 			? "inline-flex items-center gap-1 rounded-full bg-indigo-500/95 text-[10px] font-bold text-white px-2 py-0.5 shadow-xs backdrop-blur-xs"
@@ -70,19 +71,24 @@ function BoardOwnershipBadges({
 			? "inline-flex items-center gap-1 rounded-full bg-rose-500/95 text-[10px] font-bold text-white px-2 py-0.5 shadow-xs animate-pulse"
 			: "inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-100 dark:bg-rose-950/20 dark:border-rose-900/30 text-[10px] font-semibold text-rose-600 dark:text-rose-400 px-2 py-0.5";
 
-	const liveLabel = variant === "overlay" ? "Live" : "Live-Freigabe";
+	const liveLabel =
+		variant === "overlay"
+			? t("boardLibrary.live")
+			: t("boardLibrary.liveSharing");
 
 	return (
 		<>
 			{!isOwner ? (
 				<span className={sharedClass}>
 					<Users className="h-3 w-3" />
-					Geteilt
+					{t("project.canvasLibrary.shared")}
 				</span>
 			) : (
 				<span className={ownerClass}>
 					<User className="h-3 w-3" />
-					{variant === "overlay" ? "Eigentümer" : "Besitzer"}
+					{variant === "overlay"
+						? t("boardLibrary.owner")
+						: t("boardLibrary.ownerInline")}
 				</span>
 			)}
 			{presentationShareEnabled && (
@@ -110,7 +116,7 @@ export function BoardLibraryGridCard({
 	emptyPreviewLabel,
 	actions,
 }: BoardLibraryGridCardProps) {
-	const { t } = useI18n();
+	const { t, locale } = useI18n();
 	const isActiveTab = tab === "boards";
 
 	return (
@@ -151,7 +157,9 @@ export function BoardLibraryGridCard({
 							<p className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5">
 								<Clock className="h-3 w-3 shrink-0" />
 								<span>
-									Aktualisiert {new Date(board.updatedAt).toLocaleDateString()}
+									{t("boardLibrary.updatedAt", {
+										date: new Date(board.updatedAt).toLocaleDateString(locale),
+									})}
 								</span>
 							</p>
 						</Link>
@@ -168,7 +176,7 @@ export function BoardLibraryGridCard({
 											board.archivedAt
 												? String(board.archivedAt)
 												: String(board.updatedAt),
-										).toLocaleDateString(),
+										).toLocaleDateString(locale),
 									})}
 								</span>
 							</p>
@@ -204,6 +212,7 @@ export function BoardLibraryListRow({
 	isOwner,
 	actions,
 }: BoardLibraryListRowProps) {
+	const { t, locale } = useI18n();
 	const isActiveTab = tab === "boards";
 
 	return (
@@ -229,12 +238,16 @@ export function BoardLibraryListRow({
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-muted-foreground">
 						<span className="flex items-center gap-1">
 							<Calendar className="h-3 w-3" />
-							Erstellt am {new Date(board.createdAt).toLocaleDateString()}
+							{t("boardLibrary.createdAt", {
+								date: new Date(board.createdAt).toLocaleDateString(locale),
+							})}
 						</span>
 						<span className="hidden sm:inline">•</span>
 						<span className="flex items-center gap-1">
 							<Clock className="h-3 w-3" />
-							Aktualisiert {new Date(board.updatedAt).toLocaleDateString()}
+							{t("boardLibrary.updatedAt", {
+								date: new Date(board.updatedAt).toLocaleDateString(locale),
+							})}
 						</span>
 					</div>
 				</div>
@@ -256,7 +269,7 @@ export function BoardLibraryListRow({
 						size="sm"
 						className="hidden sm:inline-flex h-8 rounded-lg text-xs font-semibold border-border/80"
 					>
-						<Link to={`/board/${board.id}`}>Öffnen</Link>
+						<Link to={`/board/${board.id}`}>{t("boardLibrary.open")}</Link>
 					</Button>
 				) : (
 					isOwner && (
@@ -268,7 +281,7 @@ export function BoardLibraryListRow({
 							disabled={actions.isRestorePending}
 						>
 							<RotateCcw className="mr-1 h-3.5 w-3.5" />
-							Wiederherstellen
+							{t("project.canvasLibrary.restoreAction")}
 						</Button>
 					)
 				)}

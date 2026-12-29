@@ -3,6 +3,7 @@ import type {
 	LocalCanvasPresence,
 	RemoteCanvasPresence,
 } from "@/hooks/canvas-sync-types";
+import { useI18n } from "@/lib/i18n";
 import { getUserInitials } from "@/lib/user-initials";
 import { useEffect, useState } from "react";
 
@@ -31,6 +32,7 @@ export function PresencePanel({
 	layout = "card",
 	inline = false,
 }: PresencePanelProps) {
+	const { t } = useI18n();
 	const participants = currentUser ? [currentUser, ...peers] : peers;
 	const [maxVisible, setMaxVisible] = useState(6);
 
@@ -69,10 +71,10 @@ export function PresencePanel({
 				>
 					<div className="pointer-events-auto rounded-2xl border border-border bg-card/90 px-3 py-2 text-right shadow-xl backdrop-blur-md">
 						<p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-							Live
+							{t("canvasExtras.live")}
 						</p>
 						<p className="text-sm font-medium text-card-foreground">
-							{participants.length} online
+							{t("canvas.chrome.online", { count: participants.length })}
 						</p>
 					</div>
 				</div>
@@ -118,13 +120,13 @@ export function PresencePanel({
 
 					{isReadonly && (
 						<div className="skedra-presence-readonly pointer-events-auto rounded-full border px-3 py-1 text-[11px] font-medium shadow-lg backdrop-blur-md">
-							Read-only verbunden
+							{t("canvasExtras.readonly")}
 						</div>
 					)}
 
 					{!isConnected && (
 						<div className="pointer-events-auto rounded-full border border-border bg-card/90 px-3 py-1 text-[11px] text-muted-foreground shadow-lg backdrop-blur-md">
-							Realtime wird verbunden
+							{t("canvasExtras.connecting")}
 						</div>
 					)}
 				</div>
@@ -141,10 +143,10 @@ export function PresencePanel({
 			<div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card/90 px-3 py-2 shadow-xl backdrop-blur-md">
 				<div>
 					<p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-						Live
+						{t("canvasExtras.live")}
 					</p>
 					<p className="text-sm font-medium text-card-foreground">
-						{participants.length} online
+						{t("canvas.chrome.online", { count: participants.length })}
 					</p>
 				</div>
 				<div className="flex items-center -space-x-2">
@@ -178,13 +180,13 @@ export function PresencePanel({
 
 			{isReadonly && (
 				<div className="skedra-presence-readonly pointer-events-auto rounded-full border px-3 py-1 text-[11px] font-medium shadow-lg backdrop-blur-md">
-					Read-only verbunden
+					{t("canvasExtras.readonly")}
 				</div>
 			)}
 
 			{!isConnected && (
 				<div className="pointer-events-auto rounded-full border border-border bg-card/90 px-3 py-1 text-[11px] text-muted-foreground shadow-lg backdrop-blur-md">
-					Realtime wird verbunden
+					{t("canvasExtras.connecting")}
 				</div>
 			)}
 		</div>

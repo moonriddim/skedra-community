@@ -8,10 +8,9 @@
  */
 
 import { getCanvasElementFactoryDefaults } from "@/lib/canvas/canvas-factory-defaults";
-import { useI18n } from "@/lib/i18n";
+import { dateLocales, useI18n } from "@/lib/i18n";
 import { createGanttTemplate, ganttDateLabel } from "@/lib/templates/gantt";
 import { templateText } from "@/lib/templates/shared";
-import { getCurrentLocale } from "@/stores/locale";
 import { useThemeStore } from "@/stores/theme";
 import {
 	type CanvasElement,
@@ -56,7 +55,7 @@ export function GanttPanel({
 	getViewportCenter,
 	onClose,
 }: GanttPanelProps) {
-	const { t } = useI18n();
+	const { t, locale } = useI18n();
 	const resolvedTheme = useThemeStore((state) => state.resolvedTheme);
 	const selectedElement = Array.from(selectedIds)
 		.map((id) => elements.get(id))
@@ -227,7 +226,7 @@ export function GanttPanel({
 				onFitElements(chartElements);
 			}}
 			translate={translate}
-			locale={getCurrentLocale() === "de" ? "de-CH" : "en-US"}
+			locale={dateLocales[locale]}
 			today={new Date().toISOString().slice(0, 10)}
 			onChange={handleChange}
 			onCreate={createChart}

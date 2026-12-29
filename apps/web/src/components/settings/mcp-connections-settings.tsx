@@ -11,7 +11,7 @@ export function McpConnectionsSettings({
 }: {
 	scopeLabels: Record<SkedraApiKeyScope, string>;
 }) {
-	const { t } = useI18n();
+	const { locale, t } = useI18n();
 	const utils = trpc.useUtils();
 	const { data: connections, isLoading } = trpc.mcpConnection.list.useQuery();
 	const [confirmingClientId, setConfirmingClientId] = useState<string | null>(
@@ -65,7 +65,9 @@ export function McpConnectionsSettings({
 									<span>
 										{t("settings.mcpConnections.connectedAt", {
 											date: connection.connectedAt
-												? new Date(connection.connectedAt).toLocaleDateString()
+												? new Date(connection.connectedAt).toLocaleDateString(
+														locale,
+													)
 												: "",
 										})}
 									</span>
@@ -75,7 +77,7 @@ export function McpConnectionsSettings({
 											? t("settings.mcpConnections.lastUsed", {
 													date: new Date(
 														connection.lastUsedAt,
-													).toLocaleDateString(),
+													).toLocaleDateString(locale),
 												})
 											: t("settings.mcpConnections.neverUsed")}
 									</span>

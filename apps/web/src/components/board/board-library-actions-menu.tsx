@@ -11,6 +11,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useI18n } from "@/lib/i18n";
 import {
 	Archive,
 	Edit,
@@ -57,23 +58,29 @@ export function BoardLibraryActionsMenu({
 	onMoveToFolder,
 	triggerClassName = "h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground",
 }: BoardLibraryActionsMenuProps) {
+	const { t } = useI18n();
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button variant="ghost" size="icon" className={triggerClassName}>
+				<Button
+					variant="ghost"
+					size="icon"
+					className={triggerClassName}
+					aria-label={t("boardLibrary.actions")}
+				>
 					<MoreVertical className="h-4 w-4" />
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="w-52 rounded-xl p-1">
 				<DropdownMenuLabel className="text-xs text-muted-foreground px-2 py-1.5 font-normal">
-					Aktionen für dieses Board
+					{t("boardLibrary.actions")}
 				</DropdownMenuLabel>
 				{tab === "boards" ? (
 					<>
 						<DropdownMenuItem asChild className="rounded-lg gap-2 text-xs">
 							<Link to={`/board/${boardId}`}>
 								<Eye className="h-3.5 w-3.5 text-muted-foreground" />
-								Board öffnen
+								{t("boardLibrary.openBoard")}
 							</Link>
 						</DropdownMenuItem>
 						{isOwner && (
@@ -82,14 +89,14 @@ export function BoardLibraryActionsMenu({
 								className="rounded-lg gap-2 text-xs"
 							>
 								<Edit className="h-3.5 w-3.5 text-muted-foreground" />
-								Umbenennen
+								{t("boardLibrary.rename")}
 							</DropdownMenuItem>
 						)}
 						{isOwner && folderOptions && folderOptions.length > 0 ? (
 							<>
 								<DropdownMenuSeparator />
 								<DropdownMenuLabel className="text-xs text-muted-foreground px-2 py-1.5 font-normal">
-									In Sammlung verschieben
+									{t("boardLibrary.moveToCollection")}
 								</DropdownMenuLabel>
 								{folderOptions.map((folder) => (
 									<DropdownMenuItem
@@ -112,14 +119,14 @@ export function BoardLibraryActionsMenu({
 								className="rounded-lg gap-2 text-xs text-destructive focus:bg-destructive/10 focus:text-destructive"
 							>
 								<Archive className="h-3.5 w-3.5" />
-								Archivieren (Papierkorb)
+								{t("boardLibrary.archive")}
 							</DropdownMenuItem>
 						) : (
 							<DropdownMenuItem
 								disabled
 								className="rounded-lg gap-2 text-xs opacity-50"
 							>
-								Nur Eigentümer können archivieren
+								{t("boardLibrary.ownerOnly")}
 							</DropdownMenuItem>
 						)}
 					</>
@@ -133,7 +140,7 @@ export function BoardLibraryActionsMenu({
 									className="rounded-lg gap-2 text-xs text-primary focus:bg-primary/10 focus:text-primary"
 								>
 									<RotateCcw className="h-3.5 w-3.5" />
-									Wiederherstellen
+									{t("project.canvasLibrary.restoreAction")}
 								</DropdownMenuItem>
 								<DropdownMenuSeparator />
 								<DropdownMenuItem
@@ -142,7 +149,7 @@ export function BoardLibraryActionsMenu({
 									className="rounded-lg gap-2 text-xs text-destructive focus:bg-destructive/10 focus:text-destructive font-semibold"
 								>
 									<Trash2 className="h-3.5 w-3.5" />
-									Endgültig löschen
+									{t("project.canvasLibrary.deletePermanentAction")}
 								</DropdownMenuItem>
 							</>
 						) : (
@@ -150,7 +157,7 @@ export function BoardLibraryActionsMenu({
 								disabled
 								className="rounded-lg gap-2 text-xs opacity-50"
 							>
-								Keine Berechtigung
+								{t("boardLibrary.noPermission")}
 							</DropdownMenuItem>
 						)}
 					</>

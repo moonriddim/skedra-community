@@ -1,9 +1,10 @@
 import { SeoManager } from "@/components/public/seo-manager";
 import { getApiUrl } from "@/lib/api-url";
-import { I18nProvider } from "@/lib/i18n";
+import { I18nProvider, translate } from "@/lib/i18n";
 import { trpc } from "@/lib/trpc";
 import { fetchTrpc, isBoardSyncProcedure } from "@/lib/trpc-fetch";
 import { AuthLayout } from "@/routes/layout";
+import { getCurrentLocale } from "@/stores/locale";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, splitLink } from "@trpc/client";
 import { Loader2 } from "lucide-react";
@@ -78,9 +79,14 @@ function PageLoader() {
 	);
 }
 
-function RootPage() {
-	return <GuestCanvasPage />;
-}
+const guestPaths = [
+	"/",
+	"/en",
+	"/zh-CN",
+	"/whiteboard",
+	"/en/whiteboard",
+	"/zh-CN/whiteboard",
+];
 
 class AppErrorBoundary extends Component<
 	{ children: ReactNode },
@@ -98,22 +104,22 @@ class AppErrorBoundary extends Component<
 
 	render() {
 		if (!this.state.failed) return this.props.children;
+		const locale = getCurrentLocale();
 		return (
 			<main className="flex min-h-screen items-center justify-center bg-background p-6 text-foreground">
 				<div className="max-w-md rounded-xl border border-border bg-card p-6 text-center shadow-lg">
 					<h1 className="text-xl font-semibold">
-						Skedra konnte nicht geladen werden
+						{translate(locale, "renderError.title")}
 					</h1>
 					<p className="mt-2 text-sm text-muted-foreground">
-						Die Seite ist möglicherweise noch mit einer älteren App-Version
-						geöffnet.
+						{translate(locale, "renderError.description")}
 					</p>
 					<button
 						type="button"
 						className="mt-5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
 						onClick={() => window.location.reload()}
 					>
-						Neu laden
+						{translate(locale, "renderError.reload")}
 					</button>
 				</div>
 			</main>
@@ -247,23 +253,17 @@ export function App() {
 									</Suspense>
 								}
 							/>
-							<Route
-								path="/"
-								element={
-									<Suspense fallback={<PageLoader />}>
-										<RootPage />
-									</Suspense>
-								}
-							/>
-							<Route
-								path="/en"
-								element={
-									<Suspense fallback={<PageLoader />}>
-										<RootPage />
-									</Suspense>
-								}
-							/>
-
+							{guestPaths.map((path) => (
+								<Route
+									key={path}
+									path={path}
+									element={
+										<Suspense fallback={<PageLoader />}>
+											<GuestCanvasPage />
+										</Suspense>
+									}
+								/>
+							))}
 							<Route element={<AuthLayout />}>
 								<Route
 									path="/library"

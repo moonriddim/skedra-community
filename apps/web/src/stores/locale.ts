@@ -15,7 +15,9 @@ export function detectBrowserLocale(
 			? navigator.languages
 			: [navigator.language],
 ): Locale {
-	return /^de(?:-|$)/i.test(languages[0] ?? "") ? "de" : "en";
+	const language = languages[0] ?? "";
+	if (/^zh(?:-|$)/i.test(language)) return "zh-CN";
+	return /^de(?:-|$)/i.test(language) ? "de" : "en";
 }
 
 export const useLocaleStore = create<LocaleStore>()(
