@@ -27,11 +27,18 @@ import {
 } from "@/lib/e2ee";
 
 import { useI18n } from "@/lib/i18n";
-import { localizePublicPath } from "@/lib/public-path";
+import { getPublicPathLocale, localizePublicPath } from "@/lib/public-path";
 import { trpc } from "@/lib/trpc";
 import { Check, Cloud, Loader2, LockKeyhole } from "lucide-react";
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import {
+	Suspense,
+	lazy,
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 const SkedraCanvas = lazy(() =>
 	import("@/components/canvas/skedra-canvas").then((m) => ({
@@ -40,8 +47,14 @@ const SkedraCanvas = lazy(() =>
 );
 
 export function GuestCanvasPage() {
-	const { t, locale } = useI18n();
+	const { t, locale, setLocale } = useI18n();
+	const { pathname } = useLocation();
 	const publicPath = (path: string) => localizePublicPath(path, locale);
+	// Back/forward navigation does not run the bootstrap locale detection again.
+	useLayoutEffect(() => {
+		const explicit = pathname === "/" ? null : getPublicPathLocale(pathname);
+		if (explicit) setLocale(explicit);
+	}, [pathname, setLocale]);
 	const navigate = useNavigate();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const { data: session } = authClient.useSession();

@@ -100,27 +100,29 @@ export function resolveKanbanDueKind(
 
 export function formatKanbanDateTimeValue(
 	value: string,
-	locale: "en" | "de",
+	locale: "en" | "de" | "zh-CN",
 ): string {
 	const match = value.match(
 		/^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2}))?/,
 	);
 	if (match) {
 		const [, year, month, day, hours, minutes] = match;
-		if (hours && minutes) {
-			return locale === "en"
-				? `${month}/${day}/${year}, ${hours}:${minutes}`
-				: `${day}.${month}.${year}, ${hours}:${minutes}`;
-		}
-		return locale === "en"
-			? `${month}/${day}/${year}`
-			: `${day}.${month}.${year}`;
+		const date =
+			locale === "en"
+				? `${month}/${day}/${year}`
+				: locale === "zh-CN"
+					? `${year}/${month}/${day}`
+					: `${day}.${month}.${year}`;
+		if (!hours || !minutes) return date;
+		return `${date}${locale === "zh-CN" ? " " : ", "}${hours}:${minutes}`;
 	}
 
 	try {
 		const parsed = new Date(value);
 		if (Number.isNaN(parsed.getTime())) return value;
-		return parsed.toLocaleString(locale === "en" ? "en-US" : "de-DE", {
+		const dateLocale =
+			locale === "en" ? "en-US" : locale === "zh-CN" ? "zh-CN" : "de-DE";
+		return parsed.toLocaleString(dateLocale, {
 			day: "2-digit",
 			month: "2-digit",
 			year: "numeric",

@@ -89,7 +89,7 @@ function PublicBoardAttribution({
 }: {
 	templateStateRef?: MutableRefObject<(() => string | null) | null>;
 }) {
-	const { locale } = useI18n();
+	const { locale, t } = useI18n();
 	const [copyUnavailable, setCopyUnavailable] = useState(false);
 	const attributionRef = useRef<HTMLDivElement>(null);
 	useLayoutEffect(() => {
@@ -133,7 +133,7 @@ function PublicBoardAttribution({
 			<Button asChild variant="ghost" size="sm" className="h-8 px-2.5">
 				<Link to={`${homePath}?utm_source=public_board&utm_medium=product`}>
 					<BrandLogo showWordmark={false} markClassName="h-5 w-5" />
-					<span className="hidden sm:inline">Made with Skedra</span>
+					<span className="hidden sm:inline">{t("publicBoard.madeWith")}</span>
 				</Link>
 			</Button>
 			{templateStateRef ? (
@@ -141,9 +141,7 @@ function PublicBoardAttribution({
 					variant="secondary"
 					size="sm"
 					className="h-8 px-2.5"
-					aria-label={
-						locale === "en" ? "Use as template" : "Als Vorlage verwenden"
-					}
+					aria-label={t("publicBoard.useTemplate")}
 					onClick={useTemplate}
 				>
 					{copyUnavailable ? (
@@ -152,13 +150,11 @@ function PublicBoardAttribution({
 						<CopyPlus className="h-3.5 w-3.5" />
 					)}
 					<span className="hidden sm:inline">
-						{copyUnavailable
-							? locale === "en"
-								? "Board is still loading"
-								: "Board lädt noch"
-							: locale === "en"
-								? "Use as template"
-								: "Als Vorlage verwenden"}
+						{t(
+							copyUnavailable
+								? "publicBoard.loading"
+								: "publicBoard.useTemplate",
+						)}
 					</span>
 				</Button>
 			) : null}

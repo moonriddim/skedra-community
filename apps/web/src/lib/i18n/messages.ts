@@ -1,3 +1,5 @@
+import type { Locale } from "./index";
+
 export type TranslationParams = Record<
 	string,
 	string | number | boolean | undefined
@@ -12,4 +14,4 @@ export interface TranslationTree {
 	[key: string]: TranslationValue;
 }
 
-export type LocaleMessages = Record<"de" | "en", TranslationTree>;
+export type LocaleMessages = Record<Locale, TranslationTree>;

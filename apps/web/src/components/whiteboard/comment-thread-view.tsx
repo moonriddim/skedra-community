@@ -4,7 +4,7 @@
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n";
+import { type Locale, useI18n } from "@/lib/i18n";
 import {
 	type MentionCandidate,
 	memberToMentionHandle,
@@ -80,7 +80,7 @@ function CommentMessageRow({
 	compact,
 }: {
 	message: WhiteboardCommentMessage;
-	locale: string;
+	locale: Locale;
 	mentionColorByHandle: Map<string, string>;
 	canDelete: boolean;
 	isDeleting: boolean;

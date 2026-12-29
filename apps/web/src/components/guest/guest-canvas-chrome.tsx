@@ -2,6 +2,7 @@ import {
 	CANVAS_BG_DARK,
 	CANVAS_BG_LIGHT,
 } from "@/components/canvas/properties-panel/constants";
+import { LanguageSelect } from "@/components/language-select";
 import { ThemePicker } from "@/components/theme/theme-picker";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useCanvasStore } from "@/hooks/use-canvas-store";
 import { DISCORD_URL } from "@/lib/community-links";
-import { useI18n } from "@/lib/i18n";
+import { type Locale, useI18n } from "@/lib/i18n";
 import { localizePublicPath } from "@/lib/public-path";
 import { useThemeStore } from "@/stores/theme";
 import {
@@ -73,12 +74,13 @@ export function GuestCanvasChrome({
 	onToggleWorkspacePanel,
 }: GuestCanvasChromeProps) {
 	const { t, locale, setLocale } = useI18n();
-	const { pathname } = useLocation();
+	const { pathname, search, hash } = useLocation();
 	const navigate = useNavigate();
 	const publicPath = (path: string) => localizePublicPath(path, locale);
-	const selectLocale = (nextLocale: "de" | "en") => {
-		setLocale(nextLocale);
-		navigate(localizePublicPath(pathname, nextLocale));
+	const selectLocale = (nextLocale: Locale) => {
+		const nextPath = localizePublicPath(pathname, nextLocale);
+		if (nextPath === "/") setLocale(nextLocale);
+		navigate({ pathname: nextPath, search, hash }, { replace: true });
 	};
 	const theme = useThemeStore((state) => state.theme);
 	const canvasBg = useCanvasStore((state) => state.canvasBg);
@@ -239,16 +241,10 @@ export function GuestCanvasChrome({
 							<p className="mb-1.5 text-xs text-muted-foreground">
 								{t("common.language")}
 							</p>
-							<select
-								value={locale}
-								onChange={(event) =>
-									selectLocale(event.target.value as "de" | "en")
-								}
+							<LanguageSelect
+								onChange={selectLocale}
 								className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm"
-							>
-								<option value="de">{t("common.german")}</option>
-								<option value="en">{t("common.english")}</option>
-							</select>
+							/>
 						</div>
 
 						<div className="px-2 py-1.5">

@@ -27,7 +27,21 @@ async function bootstrap() {
 	markChunkLoadingHealthy();
 }
 
+// These labels must be available even when the locale bundle fails to load.
+const loadErrors = {
+	de: {
+		message: "Skedra konnte nicht geladen werden. Bitte lade die Seite neu.",
+		reload: "Neu laden",
+	},
+	en: {
+		message: "Skedra could not be loaded. Please reload the page.",
+		reload: "Reload",
+	},
+	"zh-CN": { message: "无法加载 Skedra，请重新加载页面。", reload: "重新加载" },
+};
+
 function renderBootstrapError(error: unknown) {
+	const labels = loadErrors[getCurrentLocale()];
 	console.error("Skedra bootstrap failed", error);
 	const rootElement = document.getElementById("root");
 	if (!rootElement) return;
@@ -35,15 +49,12 @@ function renderBootstrapError(error: unknown) {
 	container.className =
 		"flex min-h-screen items-center justify-center bg-background p-6 text-foreground";
 	const message = document.createElement("p");
-	message.textContent =
-		getCurrentLocale() === "de"
-			? "Skedra konnte nicht geladen werden. Bitte lade die Seite neu."
-			: "Skedra could not be loaded. Please reload the page.";
+	message.textContent = labels.message;
 	const reload = document.createElement("button");
 	reload.type = "button";
 	reload.className =
 		"ml-4 rounded-md bg-primary px-4 py-2 text-primary-foreground";
-	reload.textContent = getCurrentLocale() === "de" ? "Neu laden" : "Reload";
+	reload.textContent = labels.reload;
 	reload.addEventListener("click", () => window.location.reload());
 	container.append(message, reload);
 	rootElement.replaceChildren(container);

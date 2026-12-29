@@ -1,3 +1,4 @@
+import { LanguageSelect } from "@/components/language-select";
 import { ThemePicker } from "@/components/theme/theme-picker";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +14,7 @@ import { Link } from "react-router";
 
 /** Board-Header: Design und Sprache ohne Einstellungsseite verlassen zu müssen. */
 export function BoardAppearanceMenu() {
-	const { t, locale, setLocale } = useI18n();
+	const { t } = useI18n();
 
 	return (
 		<DropdownMenu>
@@ -39,14 +40,7 @@ export function BoardAppearanceMenu() {
 					<p className="mb-1.5 text-xs text-muted-foreground">
 						{t("profileSettings.preferencesCard.language")}
 					</p>
-					<select
-						value={locale}
-						onChange={(event) => setLocale(event.target.value as "de" | "en")}
-						className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm"
-					>
-						<option value="de">{t("common.german")}</option>
-						<option value="en">{t("common.english")}</option>
-					</select>
+					<LanguageSelect className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm" />
 				</div>
 				<DropdownMenuSeparator />
 				<div className="px-2 py-1">

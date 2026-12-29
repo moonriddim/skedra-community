@@ -1004,6 +1004,7 @@ function LibraryItemButton({
 	onRemove?: () => void;
 	showRemove?: boolean;
 }) {
+	const { t } = useI18n();
 	const elements = decodeCanvasElements(item.elements);
 
 	return (
@@ -1024,7 +1025,7 @@ function LibraryItemButton({
 						onRemove();
 					}}
 					className="absolute -right-1 -top-1 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-destructive text-destructive-foreground opacity-0 shadow-sm group-hover:opacity-100"
-					aria-label="Remove"
+					aria-label={t("canvasExtras.remove")}
 				>
 					<X className="h-3 w-3" />
 				</button>
