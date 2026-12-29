@@ -241,6 +241,8 @@ export const enMessages = {
 		projects: "Projects",
 		user: "User",
 		language: "Language",
+		languageLoadFailed:
+			"Could not load this language. Select it again to retry.",
 		german: "Deutsch",
 		english: "English",
 		simplifiedChinese: "简体中文",

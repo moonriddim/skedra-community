@@ -237,6 +237,7 @@ export const zhCNMessages = {
 		projects: "项目",
 		user: "用户",
 		language: "语言",
+		languageLoadFailed: "无法加载该语言，请重新选择以重试。",
 		german: "Deutsch",
 		english: "English",
 		simplifiedChinese: "简体中文",

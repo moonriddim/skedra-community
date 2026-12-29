@@ -73,13 +73,12 @@ export function GuestCanvasChrome({
 	workspacePanelOpen,
 	onToggleWorkspacePanel,
 }: GuestCanvasChromeProps) {
-	const { t, locale, setLocale } = useI18n();
+	const { t, locale } = useI18n();
 	const { pathname, search, hash } = useLocation();
 	const navigate = useNavigate();
 	const publicPath = (path: string) => localizePublicPath(path, locale);
 	const selectLocale = (nextLocale: Locale) => {
 		const nextPath = localizePublicPath(pathname, nextLocale);
-		if (nextPath === "/") setLocale(nextLocale);
 		navigate({ pathname: nextPath, search, hash }, { replace: true });
 	};
 	const theme = useThemeStore((state) => state.theme);
@@ -242,7 +241,7 @@ export function GuestCanvasChrome({
 								{t("common.language")}
 							</p>
 							<LanguageSelect
-								onChange={selectLocale}
+								onLocaleChanged={selectLocale}
 								className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm"
 							/>
 						</div>

@@ -92,9 +92,17 @@ export function GuestWelcomeSplash({
 						className="studio-welcome-links"
 						aria-label={t("guestWelcome.more")}
 					>
-						<Link to={publicPath("/whiteboard")}>
+						<a
+							href={
+								locale === "de"
+									? "https://skedra.xyz/"
+									: "https://skedra.xyz/en/"
+							}
+							target="_blank"
+							rel="noreferrer"
+						>
 							{t("guestWelcome.discover")}
-						</Link>
+						</a>
 						<button type="button" onClick={onOpenHelp}>
 							<HelpCircle />
 							{t("guestCanvas.help")}

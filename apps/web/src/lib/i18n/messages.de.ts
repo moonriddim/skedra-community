@@ -247,6 +247,8 @@ export const deMessages = {
 		projects: "Projekte",
 		user: "Benutzer",
 		language: "Sprache",
+		languageLoadFailed:
+			"Sprache konnte nicht geladen werden. Bitte wähle sie erneut aus.",
 		german: "Deutsch",
 		english: "English",
 		simplifiedChinese: "简体中文",

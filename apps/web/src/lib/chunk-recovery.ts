@@ -14,6 +14,9 @@ export function shouldAttemptChunkReload(
 
 export function installChunkLoadRecovery() {
 	window.addEventListener("vite:preloadError", (event) => {
+		// Let the language picker handle a failed catalog import without
+		// reloading the user's canvas. Vite includes the chunk URL in the error.
+		if (/\/messages\.[\w-]+-[\w-]+\.js\b/.test(event.payload?.message)) return;
 		try {
 			const now = Date.now();
 			if (

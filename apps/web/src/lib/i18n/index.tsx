@@ -37,11 +37,14 @@ async function loadLocaleMessages(locale: Locale) {
 
 	const next = localeLoaders[locale]().then((messages) => {
 		loadedMessages[locale] = messages;
-		loadingMessages.delete(locale);
 		return messages;
 	});
 	loadingMessages.set(locale, next);
-	return next;
+	try {
+		return await next;
+	} finally {
+		loadingMessages.delete(locale);
+	}
 }
 
 export async function loadI18nMessages(
@@ -57,7 +60,8 @@ export async function loadI18nMessages(
 
 interface I18nContextValue {
 	locale: Locale;
-	setLocale: (locale: Locale) => void;
+	setLocale: (locale: Locale) => Promise<boolean>;
+	languageLoadFailed: boolean;
 	t: (key: string, params?: TranslationParams) => string;
 }
 
@@ -119,13 +123,22 @@ export function translate(
 export function I18nProvider({ children }: { children: React.ReactNode }) {
 	const locale = useLocaleStore((state) => state.locale);
 	const commitLocale = useLocaleStore((state) => state.setLocale);
-	const requestedLocale = useRef(locale);
+	const request = useRef(0);
+	const [languageLoadFailed, setLanguageLoadFailed] = useState(false);
 	// Canvas defaults are persisted, so don't expose a locale with only fallback strings.
 	const setLocale = useCallback(
 		async (next: Locale) => {
-			requestedLocale.current = next;
-			if (!loadedMessages[next]) await loadI18nMessages(next);
-			if (requestedLocale.current === next) commitLocale(next);
+			const id = ++request.current;
+			setLanguageLoadFailed(false);
+			try {
+				if (!loadedMessages[next]) await loadI18nMessages(next);
+			} catch {
+				if (request.current === id) setLanguageLoadFailed(true);
+				return false;
+			}
+			if (request.current !== id) return false;
+			commitLocale(next);
+			return true;
 		},
 		[commitLocale],
 	);
@@ -135,9 +148,14 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 		let cancelled = false;
 		setDocumentLocale(locale);
 		if (loadedMessages[locale]) return;
-		void loadI18nMessages(locale).then(() => {
-			if (!cancelled) setMessagesVersion((version) => version + 1);
-		});
+		void loadI18nMessages(locale).then(
+			() => {
+				if (!cancelled) setMessagesVersion((version) => version + 1);
+			},
+			() => {
+				if (!cancelled) setLanguageLoadFailed(true);
+			},
+		);
 		return () => {
 			cancelled = true;
 		};
@@ -146,6 +164,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 	const contextValue: I18nContextValue = {
 		locale,
 		setLocale,
+		languageLoadFailed,
 		t: (key, params) => {
 			void messagesVersion;
 			return translate(locale, key, params);
