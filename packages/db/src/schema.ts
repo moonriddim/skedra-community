@@ -134,6 +134,10 @@ export const twoFactors = pgTable(
 		secret: text("secret").notNull(),
 		backupCodes: text("backup_codes").notNull(),
 		verified: boolean("verified").default(true).notNull(),
+		failedVerificationCount: integer("failed_verification_count")
+			.default(0)
+			.notNull(),
+		lockedUntil: timestamp("locked_until"),
 	},
 	(table) => [index("two_factors_user_idx").on(table.userId)],
 );

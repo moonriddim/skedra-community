@@ -317,12 +317,15 @@ export function ProfileAccountSecurity({ email }: ProfileAccountSecurityProps) {
 		}
 	};
 
-	const handleUnlinkProvider = async (provider: SocialProvider) => {
+	const handleUnlinkProvider = async (
+		provider: SocialProvider,
+		accountId: string,
+	) => {
 		setAccountAction(provider);
 		setAccountMessage("");
 		setAccountError("");
 		try {
-			const result = await authClient.unlinkAccount({ providerId: provider });
+			const result = await authClient.unlinkAccount({ accountId });
 			if (result.error) {
 				setAccountError(
 					result.error.message ?? t("profileSettings.accessCard.unlinkFailed"),
@@ -352,9 +355,10 @@ export function ProfileAccountSecurity({ email }: ProfileAccountSecurityProps) {
 		setTwoFactorError("");
 		try {
 			const result = await authClient.twoFactor.enable({
+				method: "totp",
 				password: twoFactorPassword,
 			});
-			if (result.error || !result.data) {
+			if (result.error || result.data?.method !== "totp") {
 				setTwoFactorError(
 					result.error?.message ??
 						t("profileSettings.securityCard.enableFailed"),
@@ -667,10 +671,10 @@ export function ProfileAccountSecurity({ email }: ProfileAccountSecurityProps) {
 						</span>
 					</div>
 					{visibleProviders.map((provider) => {
-						const connected = accounts.some(
+						const connected = accounts.find(
 							(account) => account.providerId === provider,
 						);
-						const isLastMethod = connected && accounts.length <= 1;
+						const isLastMethod = !!connected && accounts.length <= 1;
 						return (
 							<div
 								key={provider}
@@ -708,7 +712,7 @@ export function ProfileAccountSecurity({ email }: ProfileAccountSecurityProps) {
 									}
 									onClick={() =>
 										connected
-											? void handleUnlinkProvider(provider)
+											? void handleUnlinkProvider(provider, connected.id)
 											: void handleLinkProvider(provider)
 									}
 								>

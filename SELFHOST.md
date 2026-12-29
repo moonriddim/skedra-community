@@ -342,6 +342,22 @@ selection is intended for new installs. A normal image update keeps existing
 `inline` and S3 installations on their current storage mode. Take a backup before
 opting into a different mode; enabling filesystem storage is a separate step.
 
+Before upgrading from Better Auth 1.6 to 1.7, check for duplicate login
+identities in PostgreSQL. Better Auth 1.7 rejects ambiguous account lookups.
+
+```sql
+SELECT provider_id, account_id, count(*)
+FROM accounts
+GROUP BY provider_id, account_id
+HAVING count(*) > 1;
+```
+
+If the query returns rows, back up the database and resolve each duplicate
+before upgrading. See the [Better Auth upgrade guide](https://better-auth.com/docs/guides/1-7-upgrade-guide).
+Update the web and API images together. If automatic migrations are disabled,
+apply `deploy/db/selfhost-migrations.sql` before starting the new API so that
+two-factor verification can track failed attempts and temporary lockouts.
+
 Change `SKEDRA_IMAGE_TAG` in `.env` to the new release version, then run:
 
 ```bash

@@ -709,6 +709,10 @@ CREATE TABLE IF NOT EXISTS "two_factors" (
 	"verified" boolean DEFAULT true NOT NULL
 );
 
+ALTER TABLE "two_factors"
+	ADD COLUMN IF NOT EXISTS "failed_verification_count" integer DEFAULT 0 NOT NULL,
+	ADD COLUMN IF NOT EXISTS "locked_until" timestamp;
+
 CREATE INDEX IF NOT EXISTS "two_factors_user_idx"
 	ON "two_factors" ("user_id");
 
