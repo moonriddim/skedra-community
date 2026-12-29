@@ -78,6 +78,8 @@
 }
 
 @theme {
+	--font-sans: "Aptos", "Segoe UI Variable Text", "Segoe UI", system-ui,
+		sans-serif;
 	--font-display: "Outfit", system-ui, sans-serif;
 	--font-comic: "Comic Neue", "Comic Sans MS", cursive;
 	--font-sketch: "Kalam", "Architects Daughter", "Segoe Print", cursive;
@@ -229,8 +231,7 @@ body {
 			transparent 22%
 		), var(--background);
 	color: var(--foreground);
-	font-family: "Aptos", "Segoe UI Variable Text", "Segoe UI", "Segoe UI Emoji",
-		"Apple Color Emoji", "Noto Color Emoji", sans-serif;
+	font-family: var(--font-sans);
 }
 
 button,
