@@ -108,7 +108,8 @@ export function GuestCanvasChrome({
 					</DropdownMenuTrigger>
 					<DropdownMenuContent
 						align="start"
-						className="w-64 max-lg:max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] max-lg:w-[min(20rem,calc(100vw-1.5rem-env(safe-area-inset-left)-env(safe-area-inset-right)))] max-lg:overflow-y-auto max-lg:overscroll-contain"
+						collisionPadding={12}
+						className="max-h-[calc(var(--radix-dropdown-menu-content-available-height)-env(safe-area-inset-bottom))] w-64 overflow-y-auto overscroll-contain max-lg:w-[min(20rem,calc(100vw-1.5rem-env(safe-area-inset-left)-env(safe-area-inset-right)))]"
 					>
 						<DropdownMenuItem onClick={onSave}>
 							<Save className="mr-2 h-4 w-4" />
