@@ -5,6 +5,7 @@
  * Env:
  *   SKEDRA_API_URL  — z.B. http://localhost:3001/api/v1
  *   SKEDRA_API_KEY  — sked_… Key aus den Skedra-Einstellungen
+ *   SKEDRA_MCP_WEB_URL — optional public web origin and proxy path for board links
  */
 
 import { randomUUID } from "node:crypto";
@@ -27,6 +28,7 @@ import {
 	aiSequenceDiagramEditActionSchema,
 } from "@skedra/shared/ai-generation";
 import { z } from "zod";
+import { createBoardUrlBuilder } from "./board-url.js";
 import {
 	type EncryptedBoardUpdate,
 	createPlainCanvasMutationUpdate,
@@ -199,7 +201,11 @@ async function pushBoardMutation(
 /** Lazy init — der Key wird erst beim ersten Tool-Aufruf benoetigt, nicht beim Prozessstart. */
 export function createSkedraMcpServer(
 	clientFactory: () => SkedraApiClient = createSkedraClientFromEnv,
+	{ webUrl, appUrl }: { webUrl?: string; appUrl?: string } = {
+		webUrl: process.env.SKEDRA_MCP_WEB_URL,
+	},
 ) {
+	const urlForBoard = createBoardUrlBuilder(webUrl, appUrl);
 	let client: SkedraApiClient | null = null;
 	const getClient = () => {
 		if (!client) client = clientFactory();
@@ -213,7 +219,8 @@ export function createSkedraMcpServer(
 		},
 		{
 			instructions:
-				"Skedra Whiteboard MCP. Nutze list_boards zuerst und get_board_canvas_state, wenn du bestehende Inhalte lesen oder mit edit_board_elements bearbeiten musst. Schichte überlappende neue Elemente mit zIndex in add_board_elements (Hintergrund klein, Beschriftung gross) und korrigiere bestehende Ebenen mit reorder_board_elements. Für Sequenzdiagramme nutze list_sequence_diagrams vor edit_sequence_diagram. Für Projektpläne nutze list_gantt_charts vor edit_gantt_chart, damit chartId, taskId und dependencyIndex stimmen. Für strukturierte Inhalte stehen create_kanban_board, create_sequence_diagram und create_gantt_chart bereit. Serverseitig verschlüsselte Boards funktionieren automatisch mit API-Key und Board-Berechtigung. Nur E2EE-Boards benötigen zusätzlich den e2eeKey aus Skedra. Alle Änderungen erscheinen sofort live.",
+				"Skedra Whiteboard MCP. Nutze list_boards zuerst und get_board_canvas_state, wenn du bestehende Inhalte lesen oder mit edit_board_elements bearbeiten musst. Schichte überlappende neue Elemente mit zIndex in add_board_elements (Hintergrund klein, Beschriftung gross) und korrigiere bestehende Ebenen mit reorder_board_elements. Für Sequenzdiagramme nutze list_sequence_diagrams vor edit_sequence_diagram. Für Projektpläne nutze list_gantt_charts vor edit_gantt_chart, damit chartId, taskId und dependencyIndex stimmen. Für strukturierte Inhalte stehen create_kanban_board, create_sequence_diagram und create_gantt_chart bereit. Serverseitig verschlüsselte Boards funktionieren automatisch mit API-Key und Board-Berechtigung. Nur E2EE-Boards benötigen zusätzlich den e2eeKey aus Skedra. Alle Änderungen erscheinen sofort live. " +
+				"Board-Links nutzen SKEDRA_MCP_WEB_URL, dann APP_URL (nur beim HTTP-Server), sonst den relativen Pfad /board/<id>; Links teilen kein Board und enthalten keine Secrets.",
 		},
 	);
 
@@ -221,6 +228,28 @@ export function createSkedraMcpServer(
 		return {
 			content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }],
 		};
+	}
+
+	function withBoardUrl(board: unknown) {
+		if (
+			!board ||
+			typeof board !== "object" ||
+			!("id" in board) ||
+			typeof board.id !== "string"
+		) {
+			return board;
+		}
+		return { ...board, url: urlForBoard(board.id) };
+	}
+
+	function boardMetadataResult(
+		result: { board: unknown } | { boards: unknown[] },
+	) {
+		return textResult(
+			"boards" in result
+				? { ...result, boards: result.boards.map(withBoardUrl) }
+				: { ...result, board: withBoardUrl(result.board) },
+		);
 	}
 
 	server.registerTool(
@@ -236,7 +265,7 @@ export function createSkedraMcpServer(
 				"Listet alle aktiven Whiteboards des authentifizierten Users.",
 			inputSchema: z.object({}),
 		},
-		async () => textResult(await getClient().listBoards()),
+		async () => boardMetadataResult(await getClient().listBoards()),
 	);
 
 	server.registerTool(
@@ -251,7 +280,7 @@ export function createSkedraMcpServer(
 			description: "Listet Boards im Papierkorb.",
 			inputSchema: z.object({}),
 		},
-		async () => textResult(await getClient().listArchivedBoards()),
+		async () => boardMetadataResult(await getClient().listArchivedBoards()),
 	);
 
 	server.registerTool(
@@ -271,7 +300,7 @@ export function createSkedraMcpServer(
 			}),
 		},
 		async ({ name, encryptionMode }) =>
-			textResult(await getClient().createBoard(name, encryptionMode)),
+			boardMetadataResult(await getClient().createBoard(name, encryptionMode)),
 	);
 
 	server.registerTool(
@@ -288,7 +317,8 @@ export function createSkedraMcpServer(
 				boardId: z.string().uuid(),
 			}),
 		},
-		async ({ boardId }) => textResult(await getClient().getBoard(boardId)),
+		async ({ boardId }) =>
+			boardMetadataResult(await getClient().getBoard(boardId)),
 	);
 
 	server.registerTool(

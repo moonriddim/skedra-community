@@ -20,7 +20,7 @@ test("MCP discovery declares tool risks and keeps board listing read-only", asyn
 	const server = createSkedraMcpServer(() => {
 		clientInitializations++;
 		return api;
-	});
+	}, {});
 	const client = new Client({ name: "skedra-plugin-review", version: "0.1.0" });
 	const [clientTransport, serverTransport] =
 		InMemoryTransport.createLinkedPair();
@@ -93,7 +93,15 @@ test("MCP discovery declares tool risks and keeps board listing read-only", asyn
 			{
 				type: "text",
 				text: JSON.stringify(
-					{ boards: [{ id: "review-board", name: "Review fixture" }] },
+					{
+						boards: [
+							{
+								id: "review-board",
+								name: "Review fixture",
+								url: "/board/review-board",
+							},
+						],
+					},
 					null,
 					2,
 				),

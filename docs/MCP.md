@@ -42,6 +42,12 @@ Create an API key in **Settings > API Keys & MCP** on your instance. Use the gen
 
 Use the actual absolute path and instance URL. Keep API keys out of public repositories. For remote connections, use HTTPS.
 
+## Board links
+
+`create_board`, `get_board`, `list_boards` and `list_archived_boards` return a `url` for each board. Set `SKEDRA_MCP_WEB_URL` to the browser-facing base URL, including any reverse-proxy prefix, when the adapter or HTTP MCP server runs behind a separate public address. It takes precedence over `APP_URL` on the HTTP server.
+
+If neither value is configured, MCP returns a relative `/board/<id>` link. The URL builder keeps only the HTTP(S) origin and path, removes query strings and fragments, and percent-encodes the board ID. Board links do not grant access or enable public sharing; never put API keys, OAuth tokens or E2EE keys in `SKEDRA_MCP_WEB_URL` or ordinary board links.
+
 ## Permissions and encryption
 
 API keys and OAuth grants use explicit scopes. Board membership and access rules are checked on the server. Removing subscriptions does not remove authentication, permissions or key scope checks.
