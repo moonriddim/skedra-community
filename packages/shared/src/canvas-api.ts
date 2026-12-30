@@ -12,24 +12,73 @@ export const addCanvasElementSchema = z
 	.object({
 		id: z.string().min(1).optional(),
 		type: canvasElementTypeSchema,
-		x: z.number(),
-		y: z.number(),
-		width: z.number().positive(),
-		height: z.number().positive(),
-		rotation: z.number().optional(),
+		x: z
+			.number()
+			.describe(
+				"Board pixels from (0,0), positive right. Left edge of the unrotated box; local origin for path points.",
+			),
+		y: z
+			.number()
+			.describe(
+				"Board pixels from (0,0), positive down. Top edge of the unrotated box; local origin for path points.",
+			),
+		width: z
+			.number()
+			.positive()
+			.describe(
+				"Unrotated box width in px (>0). Text wraps inside padding; standalone text renders at least 16 px wide. Use 1 for a vertical path with zero x span.",
+			),
+		height: z
+			.number()
+			.positive()
+			.describe(
+				"Unrotated box height in px (>0). Allow for all lines and padding or text clips; standalone text renders at least 16 px high. Use 1 for a horizontal path with zero y span.",
+			),
+		rotation: z
+			.number()
+			.optional()
+			.describe(
+				"Degrees clockwise about (x + width/2, y + height/2); 0 is unrotated.",
+			),
 		fill: z.string().optional(),
 		stroke: z.string().optional(),
-		strokeWidth: z.number().optional(),
+		strokeWidth: z
+			.number()
+			.optional()
+			.describe(
+				"Stroke thickness in px (default 2). A centered outline extends half its width beyond each edge without enlarging the box.",
+			),
 		strokeStyle: z.enum(["solid", "dashed", "dotted"]).optional(),
-		opacity: z.number().min(0).max(100).optional(),
+		opacity: z
+			.number()
+			.min(0)
+			.max(100)
+			.optional()
+			.describe("Opacity in percent: 0 transparent, 100 opaque (default)."),
 		locked: z.boolean().optional(),
-		groupId: z.string().nullable().optional(),
+		groupId: z
+			.string()
+			.nullable()
+			.optional()
+			.describe(
+				"Share a nonempty ID across elements to select and move them together in the editor. Use null to ungroup. API edits still target individual IDs.",
+			),
 		flipX: z.boolean().optional(),
 		flipY: z.boolean().optional(),
 		link: z.string().optional(),
 		text: z.string().optional(),
-		fontSize: z.number().optional(),
-		fontFamily: z.string().optional(),
+		fontSize: z
+			.number()
+			.optional()
+			.describe(
+				"Text size in px (default 16). Budget 1.4 × fontSize per line plus padding. Newlines are preserved; wider glyphs or larger type can cause extra wrapping.",
+			),
+		fontFamily: z
+			.string()
+			.optional()
+			.describe(
+				'CSS font stack. Generic canvas text defaults to Kalam, Architects Daughter, Segoe Print, cursive. Browsers fall back by availability and glyph; try "Noto Sans SC, system-ui, sans-serif" for Chinese.',
+			),
 		fontWeight: z.enum(["normal", "bold"]).optional(),
 		fontStyle: z.enum(["normal", "italic"]).optional(),
 		textDecoration: z.enum(["none", "underline"]).optional(),
@@ -39,10 +88,20 @@ export const addCanvasElementSchema = z
 			.array(z.tuple([z.number(), z.number()]))
 			.min(2)
 			.optional(),
-		arrowMode: z.enum(["straight", "curve", "elbow"]).optional(),
+		arrowMode: z
+			.enum(["straight", "curve", "elbow"])
+			.optional()
+			.describe(
+				"Open lines/arrows: straight (default) joins points in order; curve uses 3 points for quadratic or 4 for cubic Bézier, smoothing longer paths. Elbow rounds supplied bends; provide distinct axis-aligned waypoints, not just endpoints. Two points always draw a straight segment.",
+			),
 		arrowHeadStart: z.enum(["none", "arrow", "triangle", "dot"]).optional(),
 		arrowHeadEnd: z.enum(["none", "arrow", "triangle", "dot"]).optional(),
-		frameId: z.string().optional(),
+		frameId: z
+			.string()
+			.optional()
+			.describe(
+				"ID of an existing frame element, not its label or a group ID. Members still use absolute board coordinates. A group can belong to a frame: set frameId on each member.",
+			),
 		frameLabel: z.string().optional(),
 		cornerRadius: z.number().optional(),
 		cornerRadiusPercent: z.number().min(0).max(100).optional(),
@@ -124,24 +183,25 @@ export type CanvasBoundsElementInput = z.infer<
 	typeof canvasBoundsElementInputSchema
 >;
 
+const fields = addCanvasElementSchema.shape;
 const canvasElementVisualUpdateShape = {
-	x: z.number().optional(),
-	y: z.number().optional(),
-	width: z.number().positive().optional(),
-	height: z.number().positive().optional(),
-	rotation: z.number().optional(),
+	x: fields.x.optional(),
+	y: fields.y.optional(),
+	width: fields.width.optional(),
+	height: fields.height.optional(),
+	rotation: fields.rotation,
 	fill: z.string().optional(),
 	stroke: z.string().optional(),
-	strokeWidth: z.number().optional(),
+	strokeWidth: fields.strokeWidth,
 	strokeStyle: z.enum(["solid", "dashed", "dotted"]).optional(),
-	opacity: z.number().min(0).max(100).optional(),
+	opacity: fields.opacity,
 	locked: z.boolean().optional(),
-	groupId: z.string().nullable().optional(),
+	groupId: fields.groupId,
 	flipX: z.boolean().optional(),
 	flipY: z.boolean().optional(),
 	text: z.string().optional(),
-	fontSize: z.number().optional(),
-	fontFamily: z.string().optional(),
+	fontSize: fields.fontSize,
+	fontFamily: fields.fontFamily,
 	fontWeight: z.enum(["normal", "bold"]).optional(),
 	fontStyle: z.enum(["normal", "italic"]).optional(),
 	textDecoration: z.enum(["none", "underline"]).optional(),
@@ -151,10 +211,10 @@ const canvasElementVisualUpdateShape = {
 		.array(z.tuple([z.number(), z.number()]))
 		.min(2)
 		.optional(),
-	arrowMode: z.enum(["straight", "curve", "elbow"]).optional(),
+	arrowMode: fields.arrowMode,
 	arrowHeadStart: z.enum(["none", "arrow", "triangle", "dot"]).optional(),
 	arrowHeadEnd: z.enum(["none", "arrow", "triangle", "dot"]).optional(),
-	frameId: z.string().optional(),
+	frameId: fields.frameId,
 	frameLabel: z.string().optional(),
 	cornerRadius: z.number().optional(),
 	cornerRadiusPercent: z.number().min(0).max(100).optional(),
