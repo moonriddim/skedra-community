@@ -4,7 +4,7 @@ import { createSkedraClient } from "@skedra/mcp/client";
 import { type Context, Hono } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { z } from "zod";
-import { env } from "./env";
+import { env, mcpAppUrl } from "./env";
 import { auth } from "./lib/auth";
 
 import { db } from "./lib/db";
@@ -406,8 +406,9 @@ mcpApp.all("/api/mcp", async (c) => {
 		const apiUrl =
 			env.MCP_INTERNAL_API_URL?.replace(/\/$/u, "") ??
 			"http://127.0.0.1:3001/api/v1";
-		const server = createSkedraMcpServer(() =>
-			createSkedraClient({ apiUrl, apiKey: internalToken }),
+		const server = createSkedraMcpServer(
+			() => createSkedraClient({ apiUrl, apiKey: internalToken }),
+			{ webUrl: env.SKEDRA_MCP_WEB_URL, appUrl: mcpAppUrl },
 		);
 		const transport = new WebStandardStreamableHTTPServerTransport({
 			sessionIdGenerator: undefined,

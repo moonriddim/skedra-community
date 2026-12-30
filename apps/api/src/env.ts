@@ -77,6 +77,8 @@ const envSchema = z
 		API_URL: z.string().default("http://localhost:3001"),
 		/** Interner REST-Endpunkt fuer Remote-MCP-Toolaufrufe; nie an Clients ausliefern. */
 		MCP_INTERNAL_API_URL: optionalUrl,
+		/** Public board links only; invalid entries fall back to APP_URL. */
+		SKEDRA_MCP_WEB_URL: optionalString,
 		GOOGLE_CLIENT_ID: optionalString,
 		GOOGLE_CLIENT_SECRET: optionalString,
 		GITHUB_CLIENT_ID: optionalString,
@@ -176,4 +178,7 @@ const envSchema = z
 		}
 	});
 
-export const env = envSchema.parse(readProcessEnv());
+const configured = readProcessEnv();
+export const env = envSchema.parse(configured);
+// The API's development default isn't an operator-supplied public web address.
+export const mcpAppUrl = configured.APP_URL ? env.APP_URL : undefined;
