@@ -24,10 +24,13 @@ export const elementInputSchema = canvasBoundsElementInputSchema
 			.max(10_000)
 			.optional()
 			.describe(
-				"Layer innerhalb dieses Batches: kleinere Werte liegen hinten, groessere vorne.",
+				"Only orders this add batch, above existing content. Lower values go behind higher ones; default 0. Ties keep request order (later in front). Example: background -1, shapes 0, labels 1.",
 			),
 	})
-	.strict();
+	.strict()
+	.describe(
+		'One new element; IDs are generated. For a card, add these elements together: [{"type":"rectangle","x":20,"y":20,"width":240,"height":140,"fill":"#e0f2fe","groupId":"card1","zIndex":-1},{"type":"text","x":32,"y":32,"width":216,"height":36,"text":"审核","fontSize":20,"fontWeight":"bold","textColor":"#152238","groupId":"card1","zIndex":1},{"type":"text","x":32,"y":76,"width":216,"height":68,"text":"检查资料\\n提交申请","fontFamily":"system-ui, sans-serif","textColor":"#152238","groupId":"card1","zIndex":1}]. To place the card in a new frame, add the frame first, then set frameId to its actual ID on all three items.',
+	);
 
 export type McpCanvasElementInput = z.infer<typeof elementInputSchema>;
 
