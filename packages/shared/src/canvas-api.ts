@@ -26,13 +26,13 @@ export const addCanvasElementSchema = z
 			.number()
 			.positive()
 			.describe(
-				"Unrotated box width in px (>0). Text wraps inside padding; standalone text renders at least 16 px wide. Use 1 for a vertical path with zero x span.",
+				"Unrotated box width in px (>0). Standalone text boxes render at least 20 px wide. Text wraps inside the padding. Use 1 for a vertical path with zero x span.",
 			),
 		height: z
 			.number()
 			.positive()
 			.describe(
-				"Unrotated box height in px (>0). Allow for all lines and padding or text clips; standalone text renders at least 16 px high. Use 1 for a horizontal path with zero y span.",
+				"Unrotated box height in px (>0). Standalone text boxes render at least 20 px high. Allow for all lines and padding to avoid clipping. Use 1 for a horizontal path with zero y span.",
 			),
 		rotation: z
 			.number()
